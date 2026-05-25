@@ -74,6 +74,19 @@
     stats.forEach(s=>io.observe(s));
   }
 
+  // Scroll reveal
+  const revealIO = new IntersectionObserver(es=>{
+    es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visible'); revealIO.unobserve(en.target);} });
+  },{threshold:.1,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el=>revealIO.observe(el));
+
+  // Header shadow on scroll
+  const hdr = document.querySelector('header');
+  if(hdr){
+    const onScroll=()=>{ hdr.style.boxShadow = window.scrollY>10 ? '0 8px 30px rgba(5,41,32,.08)' : 'none'; };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
   // Year
   const y = document.getElementById('year');
   if(y) y.textContent = new Date().getFullYear();

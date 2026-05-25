@@ -19,6 +19,7 @@ def header(active, title):
         f'<li><a href="{href}"{" class=\"active\"" if href==active else ""}>{label}</a></li>'
         for href, label in NAV
     )
+    nav_items_cta = nav_items + '<li><a href="contact.html" class="cta">Apply Now</a></li>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -27,19 +28,38 @@ def header(active, title):
 <title>{title} | Chaudhary Institute of Pharmaceutical Science</title>
 <meta name="description" content="Chaudhary Institute of Pharmaceutical Science (CIPS) — Pharmacy education, training & placements.">
 <link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a4d3c'/%3E%3Ctext x='50' y='65' font-size='52' font-weight='bold' text-anchor='middle' fill='%23d4a017' font-family='Arial'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23052920'/%3E%3Ctext x='50' y='68' font-size='56' font-weight='900' text-anchor='middle' fill='%23f5b800' font-family='Arial'%3EC%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+<div class="announce">
+  <div class="announce-track">
+    <span>🎓 Admissions Open 2025-26 — D.Pharm & B.Pharm</span><span class="dot">●</span>
+    <span>📞 +91 7080863309 • 9450445967 • 9415422392</span><span class="dot">●</span>
+    <span>🏛️ Affiliated to AKTU & BTE Uttar Pradesh</span><span class="dot">●</span>
+    <span>💼 28+ Students Placed in 2024-25</span><span class="dot">●</span>
+    <span>✉ jitendraayu@gmail.com</span><span class="dot">●</span>
+    <span>🎓 Admissions Open 2025-26 — D.Pharm & B.Pharm</span><span class="dot">●</span>
+    <span>📞 +91 7080863309 • 9450445967 • 9415422392</span><span class="dot">●</span>
+    <span>🏛️ Affiliated to AKTU & BTE Uttar Pradesh</span><span class="dot">●</span>
+    <span>💼 28+ Students Placed in 2024-25</span><span class="dot">●</span>
+    <span>✉ jitendraayu@gmail.com</span><span class="dot">●</span>
+  </div>
+</div>
 <div class="topbar">
   <div class="container">
-    <span>📞 +91 7080863309, 9450445967, 9415422392 &nbsp; • &nbsp; ✉ jitendraayu@gmail.com</span>
-    <span>🎓 Affiliated to AKTU Lucknow & BTE U.P.</span>
+    <div class="pills">
+      <span>📞 <a href="tel:+917080863309">+91 7080863309</a></span>
+      <span>✉ <a href="mailto:jitendraayu@gmail.com">jitendraayu@gmail.com</a></span>
+    </div>
+    <div class="pills">
+      <span>🏛️ Affiliated to AKTU Lucknow & BTE U.P.</span>
+    </div>
   </div>
 </div>
 <header>
   <div class="container nav-wrap">
     <a href="index.html" class="brand">
-      <div class="brand-logo">CIPS</div>
+      <div class="brand-logo">C</div>
       <div class="brand-text">
         <h1>Chaudhary Institute of Pharmaceutical Science</h1>
         <p>Excellence in Pharmacy Education</p>
@@ -47,7 +67,7 @@ def header(active, title):
     </a>
     <nav>
       <button class="menu-toggle" aria-label="Menu">☰</button>
-      <ul>{nav_items}</ul>
+      <ul>{nav_items_cta}</ul>
     </nav>
   </div>
 </header>
@@ -179,54 +199,85 @@ PLACEMENTS = [
 ]
 
 # ===================== INDEX =====================
+hero_photo = 'images/activities/image2.jpeg'
 index_html = header('index.html','Home') + f"""
 <section class="hero">
-  <div class="container hero-content">
-    <h2>Shaping the Future of <span>Pharmaceutical Science</span></h2>
-    <p>Chaudhary Institute of Pharmaceutical Science (CIPS) delivers quality pharmacy education, industry-driven training and proven placement outcomes — empowering students to become competent, ethical pharmacists.</p>
-    <a href="programs.html" class="btn">Explore Programs</a>
-    <a href="contact.html" class="btn outline">Get in Touch</a>
+  <span class="hero-blob b1"></span><span class="hero-blob b2"></span>
+  <div class="container hero-inner">
+    <div data-reveal>
+      <div class="eyebrow"><span class="pulse"></span> Admissions Open — 2025-26 Batch</div>
+      <h2>Build a Career in <span class="grad">Pharmaceutical Science</span></h2>
+      <p class="lead">A modern pharmacy institute with industry-aligned programs, hands-on laboratories and a placement track record across leading pharma companies. Affiliated to AKTU & BTE Uttar Pradesh.</p>
+      <div class="hero-cta">
+        <a href="programs.html" class="btn">Explore Programs →</a>
+        <a href="about.html" class="btn ghost">About the Institute</a>
+      </div>
+    </div>
+    <div class="hero-card" data-reveal>
+      <div class="photo"><img src="{hero_photo}" alt="CIPS Campus Life"></div>
+      <div class="float-stat fs-1"><div class="ic">★</div><div><strong>28+</strong><br><span style="color:#5a6b64;font-weight:500">Placed 2024-25</span></div></div>
+      <div class="float-stat fs-2"><div class="ic">🎓</div><div><strong>500+</strong><br><span style="color:#5a6b64;font-weight:500">Alumni Network</span></div></div>
+    </div>
   </div>
 </section>
 
-<section class="quick-stats">
+<section class="logo-strip">
+  <div class="container">
+    <div class="row">
+      <div class="item"><div class="badge">AKTU</div>Dr. A.P.J. Abdul Kalam Technical University</div>
+      <div class="item"><div class="badge alt">BTE</div>Board of Technical Education, U.P.</div>
+      <div class="item"><div class="badge">PCI</div>Industry-Aligned Curriculum</div>
+      <div class="item"><div class="badge alt">ISO</div>Quality Standards</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="kicker">✨ Why CIPS</span>
+      <h2>A smarter path to a <span class="grad">pharmacy career</span></h2>
+      <p>Six pillars that define our learning experience and graduate outcomes.</p>
+    </div>
+    <div class="bento" data-reveal>
+      <div class="b b1 dark"><div class="icon">🎓</div><h3>Industry-Aligned Curriculum</h3><p>Programs co-designed with pharma industry requirements covering pharmaceutics, pharmacology, chemistry, analysis and clinical practice.</p><span class="arrow">↗</span></div>
+      <div class="b b2"><div class="icon">🔬</div><h3>Modern Laboratories</h3><p>Well-equipped labs for hands-on training in dispensing, formulation, instrumental analysis and microbiology.</p><span class="arrow">↗</span></div>
+      <div class="b b3"><div class="icon">🏭</div><h3>Industrial Visits</h3><p>Regular factory tours — Ikon Pharmacham, Hetero Labs and more.</p><span class="arrow">↗</span></div>
+      <div class="b b4"><div class="icon">💼</div><h3>Placement Cell</h3><p>Active placement drives with 28+ students placed in 2024-25.</p><span class="arrow">↗</span></div>
+      <div class="b b5"><div class="icon">🏥</div><h3>Outreach Camps</h3><p>Health, eye & awareness camps for community service.</p><span class="arrow">↗</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ribbon">
   <div class="container">
     <div class="stats-grid">
       <div class="stat"><h3 data-count="500" data-suffix="+">0</h3><p>Students Trained</p></div>
-      <div class="stat"><h3 data-count="28" data-suffix="+">0</h3><p>Recent Placements</p></div>
+      <div class="stat"><h3 data-count="28" data-suffix="+">0</h3><p>Placements 2024-25</p></div>
       <div class="stat"><h3 data-count="15" data-suffix="+">0</h3><p>Industry Partners</p></div>
       <div class="stat"><h3 data-count="10" data-suffix="+">0</h3><p>Years of Excellence</p></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="container">
-    <div class="section-header"><h2>Why Choose CIPS</h2><div class="underline"></div><p>A learning environment built on expertise, infrastructure and industry connections.</p></div>
-    <div class="programs">
-      <div class="program"><div class="icon">🎓</div><h3>Quality Education</h3><p>Industry-aligned curriculum delivered by experienced faculty in pharmaceutical sciences.</p></div>
-      <div class="program"><div class="icon">🔬</div><h3>Modern Laboratories</h3><p>Well-equipped labs for pharmaceutics, pharmacology, pharmaceutical chemistry and analysis.</p></div>
-      <div class="program"><div class="icon">🏭</div><h3>Industrial Exposure</h3><p>Regular industrial visits and hands-on training with leading pharma manufacturers.</p></div>
-      <div class="program"><div class="icon">💼</div><h3>Strong Placements</h3><p>Successful placements in HETERO LABS, Martin Brown Bioscience, Captab Biotech and more.</p></div>
-    </div>
-  </div>
-</section>
-
 <section style="background:#fff">
   <div class="container">
-    <div class="section-header"><h2>From the Principal's Desk</h2><div class="underline"></div></div>
-    <div class="two-col">
-      <img src="images/principal/dr-anupam-chaudhary.png" alt="Dr. Anupam Chaudhary" style="background:linear-gradient(135deg,#e8efec,#f7f9f8);padding:1rem">
+    <div class="section-head" data-reveal>
+      <span class="kicker">💬 Leadership</span>
+      <h2>From the <span class="grad">Principal's Desk</span></h2>
+    </div>
+    <div class="two-col" data-reveal>
+      <div class="img-wrap"><img src="images/principal/dr-anupam-chaudhary.png" alt="Dr. Anupam Chaudhary" style="background:linear-gradient(135deg,#e8efec,#f7f9f8);padding:1.5rem"></div>
       <div>
-        <h3>Dr. Anupam Chaudhary</h3>
-        <p style="color:var(--accent);font-weight:600;margin-top:-.5rem">Principal / Dean — CIPS</p>
-        <p>"At CIPS, we are committed to nurturing the next generation of pharmacy professionals. Our holistic approach combines rigorous academics, practical training, and industrial exposure to ensure our graduates are ready to contribute meaningfully to healthcare and the pharmaceutical industry."</p>
+        <span class="kicker" style="background:rgba(245,184,0,.15);color:#b18500">Principal / Dean</span>
+        <h3 style="margin-top:.75rem">Dr. Anupam Chaudhary</h3>
+        <p style="font-size:1.05rem;color:#3f4e48">"At CIPS, we are committed to nurturing the next generation of pharmacy professionals. Our holistic approach combines rigorous academics, practical training and industrial exposure to ensure our graduates are ready to contribute meaningfully to healthcare and the pharmaceutical industry."</p>
         <ul class="detail-list">
-          <li><strong>Qualification:</strong> M.Pharm, Ph.D. (Pharm. Chem.)</li>
-          <li><strong>Contact:</strong> +91 8887691082</li>
-          <li><strong>Email:</strong> anudotsharma@gmail.com</li>
+          <li><strong>Qualification</strong> M.Pharm, Ph.D. (Pharm. Chem.)</li>
+          <li><strong>Contact</strong> +91 8887691082</li>
+          <li><strong>Email</strong> anudotsharma@gmail.com</li>
         </ul>
-        <a href="about.html" class="btn" style="margin-top:1.5rem">Read More</a>
+        <a href="about.html" class="btn dark" style="margin-top:1.5rem">Read More →</a>
       </div>
     </div>
   </div>
@@ -234,35 +285,58 @@ index_html = header('index.html','Home') + f"""
 
 <section>
   <div class="container">
-    <div class="section-header"><h2>Recent Activities</h2><div class="underline"></div><p>Glimpses of our seminars, industrial visits, cultural events and outreach.</p></div>
-    <div class="cards">
+    <div class="section-head" data-reveal>
+      <span class="kicker">📅 Events</span>
+      <h2>Latest <span class="grad">Activities</span></h2>
+      <p>Glimpses of seminars, industrial visits, cultural events and outreach programs.</p>
+    </div>
+    <div class="cards" data-reveal>
 """
 # Pick top 3 activities
-for a in ACTIVITIES[:3]:
+highlights = [ACTIVITIES[9], ACTIVITIES[0], ACTIVITIES[8]]  # National Seminar, Health Camp, Placement
+for a in highlights:
     img = f"images/activities/image{a['imgs'][0]}.jpeg"
     index_html += f"""      <div class="card">
-        <div class="card-img"><img src="{img}" alt="{a['name']}"></div>
+        <div class="card-img"><img src="{img}" alt="{a['name']}" loading="lazy"><span class="chip">AY {a['year']}</span></div>
         <div class="card-body">
           <div class="card-meta"><span>📅 {a['date']}</span><span>👥 {a['students']} students</span></div>
           <h3>{a['name']}</h3>
-          <p>{a['desc'][:140]}{'...' if len(a['desc'])>140 else ''}</p>
+          <p>{a['desc'][:120]}{'...' if len(a['desc'])>120 else ''}</p>
         </div>
       </div>
 """
 index_html += """    </div>
-    <div style="text-align:center;margin-top:2rem"><a href="activities.html" class="btn">View All Activities</a></div>
+    <div style="text-align:center;margin-top:2.5rem"><a href="activities.html" class="btn dark">View All Activities →</a></div>
   </div>
 </section>
 
 <section style="background:#fff">
   <div class="container">
-    <div class="section-header"><h2>Campus Gallery</h2><div class="underline"></div><p>Life at CIPS in pictures.</p></div>
-    <div class="gallery-grid">
+    <div class="section-head" data-reveal>
+      <span class="kicker">📸 Campus</span>
+      <h2>Life at <span class="grad">CIPS</span></h2>
+      <p>Plantation drives, seminars, cultural events, yoga day, industrial visits and more.</p>
+    </div>
+    <div class="gallery-grid" data-reveal>
 """
 for img in GALLERY_IMGS[:12]:
     index_html += f'      <div class="gitem"><img src="images/gallery/{img}" alt="Gallery" loading="lazy"></div>\n'
 index_html += """    </div>
-    <div style="text-align:center;margin-top:2rem"><a href="gallery.html" class="btn">View Full Gallery</a></div>
+    <div style="text-align:center;margin-top:2.5rem"><a href="gallery.html" class="btn dark">View Full Gallery →</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="kicker">🚀 Take the next step</span>
+      <h2>Ready to <span class="grad">join CIPS?</span></h2>
+      <p>Admissions are open for the 2025-26 batch. Get in touch with us today.</p>
+    </div>
+    <div style="text-align:center" data-reveal>
+      <a href="contact.html" class="btn">Contact Admissions →</a>
+      <a href="programs.html" class="btn ghost" style="background:rgba(10,77,60,.08);color:var(--primary);border-color:transparent;margin-left:.5rem">View Programs</a>
+    </div>
   </div>
 </section>
 """
@@ -273,7 +347,7 @@ about_html = header('about.html','About Us') + """
 <section class="page-hero">
   <div class="container">
     <h1>About CIPS</h1>
-    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; About Us</div>
+    <div class="breadcrumb"><a href="index.html">Home</a> → About Us</div>
   </div>
 </section>
 
@@ -298,7 +372,7 @@ about_html = header('about.html','About Us') + """
 
 <section style="background:#fff">
   <div class="container">
-    <div class="section-header"><h2>Affiliated Universities</h2><div class="underline"></div><p>Our programs are affiliated with reputed regulatory bodies and universities.</p></div>
+    <div class="section-head" data-reveal><h2>Affiliated Universities</h2><p>Our programs are affiliated with reputed regulatory bodies and universities.</p></div>
     <div class="cards">
       <div class="card">
         <div class="card-img" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5rem;font-weight:800;letter-spacing:2px">AKTU</div>
@@ -330,7 +404,7 @@ about_html = header('about.html','About Us') + """
 
 <section>
   <div class="container">
-    <div class="section-header" style="margin-top:0"><h2>Vision & Mission</h2><div class="underline"></div></div>
+    <div class="section-head" data-reveal style="margin-top:0"><h2>Vision & Mission</h2></div>
     <div class="programs">
       <div class="program"><div class="icon">🎯</div><h3>Our Vision</h3><p>To be a leading pharmacy institute that produces competent, ethical and innovative pharmacy professionals contributing to society and the global healthcare industry.</p></div>
       <div class="program"><div class="icon">🚀</div><h3>Our Mission</h3><p>Deliver quality education combining rigorous academics, modern laboratory practice, industry exposure and value-based learning to build career-ready graduates.</p></div>
@@ -341,7 +415,7 @@ about_html = header('about.html','About Us') + """
 
 <section style="background:#fff">
   <div class="container">
-    <div class="section-header"><h2>Principal / Dean</h2><div class="underline"></div></div>
+    <div class="section-head" data-reveal><h2>Principal / Dean</h2></div>
     <div class="two-col">
       <img src="images/principal/dr-anupam-chaudhary.png" alt="Dr. Anupam Chaudhary" style="background:linear-gradient(135deg,#e8efec,#f7f9f8);padding:1rem">
       <div>
@@ -367,13 +441,13 @@ programs_html = header('programs.html','Programs') + """
 <section class="page-hero">
   <div class="container">
     <h1>Academic Programs</h1>
-    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Programs</div>
+    <div class="breadcrumb"><a href="index.html">Home</a> → Programs</div>
   </div>
 </section>
 
 <section>
   <div class="container">
-    <div class="section-header"><h2>Our Programs</h2><div class="underline"></div><p>Comprehensive pharmacy programs designed for academic depth and industry readiness.</p></div>
+    <div class="section-head" data-reveal><h2>Our Programs</h2><p>Comprehensive pharmacy programs designed for academic depth and industry readiness.</p></div>
     <div class="cards">
       <div class="card">
         <div class="card-img" style="background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem">💊</div>
@@ -405,7 +479,7 @@ programs_html = header('programs.html','Programs') + """
 
 <section style="background:#fff">
   <div class="container">
-    <div class="section-header"><h2>What You'll Learn</h2><div class="underline"></div></div>
+    <div class="section-head" data-reveal><h2>What You'll Learn</h2></div>
     <div class="programs">
       <div class="program"><div class="icon">⚗️</div><h3>Pharmaceutics</h3><p>Formulation, dosage forms, and the science of making medicines safe and effective.</p></div>
       <div class="program"><div class="icon">🧬</div><h3>Pharmacology</h3><p>Drug action, metabolism, therapeutic applications and adverse drug reactions.</p></div>
@@ -424,7 +498,7 @@ act_html = header('activities.html','Activities') + """
 <section class="page-hero">
   <div class="container">
     <h1>Activities & Events</h1>
-    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Activities</div>
+    <div class="breadcrumb"><a href="index.html">Home</a> → Activities</div>
   </div>
 </section>
 
@@ -455,14 +529,14 @@ write('activities.html', act_html)
 gal_html = header('gallery.html','Gallery') + """
 <section class="page-hero">
   <div class="container">
-    <h1>Gallery</h1>
-    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Gallery</div>
+    <h1>Campus Gallery</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> → Gallery</div>
   </div>
 </section>
 
 <section>
   <div class="container">
-    <div class="section-header"><h2>Campus Moments</h2><div class="underline"></div><p>Plantation drives, seminars, cultural events, yoga day, industrial visits and more.</p></div>
+    <div class="section-head" data-reveal><h2>Campus Moments</h2><p>Plantation drives, seminars, cultural events, yoga day, industrial visits and more.</p></div>
     <div class="gallery-grid">
 """
 for img in GALLERY_IMGS:
@@ -483,12 +557,12 @@ chips = '<button class="chip active" data-filter="all">All Placements</button>' 
 plc_html = header('placements.html','Placements') + f"""
 <section class="page-hero">
   <div class="container">
-    <h1>Placements 2024-25</h1>
-    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Placements</div>
+    <h1>Placements <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">2024-25</span></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> → Placements</div>
   </div>
 </section>
 
-<section class="quick-stats">
+<section class="ribbon">
   <div class="container">
     <div class="stats-grid">
       <div class="stat"><h3 data-count="28" data-suffix="+">0</h3><p>Students Placed</p></div>
@@ -501,7 +575,7 @@ plc_html = header('placements.html','Placements') + f"""
 
 <section>
   <div class="container">
-    <div class="section-header"><h2>Our Placed Students (2024-25)</h2><div class="underline"></div><p>Filter by recruiting company to see all our successful placements.</p></div>
+    <div class="section-head" data-reveal><h2>Our Placed Students (2024-25)</h2><p>Filter by recruiting company to see all our successful placements.</p></div>
     <div class="filters">{chips}</div>
     <div class="placement-grid">
 """
@@ -523,8 +597,8 @@ write('placements.html', plc_html)
 con_html = header('contact.html','Contact') + """
 <section class="page-hero">
   <div class="container">
-    <h1>Get in Touch</h1>
-    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Contact</div>
+    <h1>Get in <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">Touch</span></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> → Contact</div>
   </div>
 </section>
 
@@ -539,7 +613,7 @@ con_html = header('contact.html','Contact') + """
         <div class="item"><div class="icon">📍</div><div><h4>Address</h4><p>Chaudhary Institute of Pharmaceutical Science<br>Campus Address</p></div></div>
         <div class="item"><div class="icon">⏰</div><div><h4>Office Hours</h4><p>Mon – Sat: 9:00 AM – 5:00 PM</p></div></div>
       </div>
-      <form onsubmit="event.preventDefault();alert('Thank you! We will get back to you soon.');this.reset();">
+      <form class="contact-form" onsubmit="event.preventDefault();alert('Thank you! We will get back to you soon.');this.reset();">
         <h3>Send Us a Message</h3>
         <div class="form-group"><label>Your Name</label><input required placeholder="Full name"></div>
         <div class="form-group"><label>Email Address</label><input type="email" required placeholder="you@example.com"></div>
