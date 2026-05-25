@@ -1,0 +1,524 @@
+#!/usr/bin/env python3
+"""Build static HTML pages for CIPS website."""
+import os, json
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+
+NAV = [
+    ('index.html', 'Home'),
+    ('about.html', 'About'),
+    ('programs.html', 'Programs'),
+    ('activities.html', 'Activities'),
+    ('gallery.html', 'Gallery'),
+    ('placements.html', 'Placements'),
+    ('contact.html', 'Contact'),
+]
+
+def header(active, title):
+    nav_items = ''.join(
+        f'<li><a href="{href}"{" class=\"active\"" if href==active else ""}>{label}</a></li>'
+        for href, label in NAV
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} | Chaudhary Institute of Pharmaceutical Science</title>
+<meta name="description" content="Chaudhary Institute of Pharmaceutical Science (CIPS) — Pharmacy education, training & placements.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a4d3c'/%3E%3Ctext x='50' y='65' font-size='52' font-weight='bold' text-anchor='middle' fill='%23d4a017' font-family='Arial'%3EC%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="topbar">
+  <div class="container">
+    <span>📞 +91 8887691082 &nbsp; • &nbsp; ✉ anudotsharma@gmail.com</span>
+    <span>🎓 Affiliated programs in Pharmaceutical Science</span>
+  </div>
+</div>
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <div class="brand-logo">CIPS</div>
+      <div class="brand-text">
+        <h1>Chaudhary Institute of Pharmaceutical Science</h1>
+        <p>Excellence in Pharmacy Education</p>
+      </div>
+    </a>
+    <nav>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+      <ul>{nav_items}</ul>
+    </nav>
+  </div>
+</header>
+"""
+
+FOOTER = """
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Chaudhary Institute of Pharmaceutical Science</h4>
+        <p style="font-size:.9rem;line-height:1.6">A leading pharmacy institute committed to nurturing competent pharmacists through quality education, hands-on training, and industry exposure.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="programs.html">Programs</a></li>
+          <li><a href="activities.html">Activities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="placements.html">Placements</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Faculty</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>📞 +91 8887691082</li>
+          <li>✉ anudotsharma@gmail.com</li>
+          <li>📍 CIPS Campus</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Chaudhary Institute of Pharmaceutical Science. All rights reserved.</div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
+"""
+
+def write(name, body):
+    with open(os.path.join(ROOT, name), 'w') as f:
+        f.write(body + FOOTER)
+
+# -------------- Image inventories ----------------
+GALLERY_IMGS = sorted(os.listdir(os.path.join(ROOT, 'images/gallery')))
+ACTIVITY_IMGS = sorted(os.listdir(os.path.join(ROOT, 'images/activities')))
+PLACEMENT_IMGS = sorted(os.listdir(os.path.join(ROOT, 'images/activities')))
+
+# Mapping of Activity Report images (image1..image45 in order of appearance)
+# Based on docx parsing:
+ACTIVITIES = [
+    {'year':'2021-22','name':'Health Camp','date':'23 Oct 2021','students':66,
+     'desc':'Organized general health check-up for all students of CIPS campus. Students learned about BP, Diabetic & Blood test measurements under the guidance of Dr. Arvind Dixit (MBBS), Dr. Arvind Verma (BAMS) and Dr. Sumaila Ali (Gynaecologist). Covishield vaccination drive also conducted.',
+     'imgs':[1,2,3,4,5,6]},
+    {'year':'2021-22','name':'Diwali Festival & Cultural Activity','date':'2 Nov 2021','students':66,
+     'desc':'Rangoli event organized by all students under the guidance of respected teachers at CIPS campus.',
+     'imgs':[7,8,9,10]},
+    {'year':'2021-22','name':'Industrial Visit – Ikon Pharmacham','date':'23 May 2022','students':66,
+     'desc':'Industrial visit to Ikon Pharmacham. Students learned about machinery used in production and manufacturing — Tablet, Ointment, Oral Liquid manufacturing, QA, QC, Packing area & Water system unit.',
+     'imgs':[11,12,13,14]},
+    {'year':'2019-20','name':"Fresher's Cultural Activity & Programme",'date':'27 Nov 2019','students':75,
+     'desc':"Organized Fresher's party for newly admitted students at Chaudhary Institute of Pharmaceutical Science.",
+     'imgs':[15,16,17,18,19]},
+    {'year':'2021-22','name':'Cultural Activity Programme','date':'14 Nov 2021','students':66,
+     'desc':"Organized Fresher's party for newly admitted students.",
+     'imgs':[20,21,22,23]},
+    {'year':'2021-22','name':'Model Presentation & Plantation','date':'6 Dec 2021','students':66,
+     'desc':'Students organized model presentation and plantation drive at CIPS campus.',
+     'imgs':[24,25,26,27,28]},
+    {'year':'2020-21','name':'Eye Camp','date':'8 Dec 2020','students':66,
+     'desc':'Eye Camp organized by Sitapur Eye Hospital at CIPS. All students participated under the guidance of eye specialists.',
+     'imgs':[29,30,31,32]},
+    {'year':'2019-20','name':'Pharmacist Day – Cultural Programme','date':'25 Sept 2019','students':75,
+     'desc':'Cultural activity and program celebrated at college campus.',
+     'imgs':[33,34,35,36]},
+    {'year':'2023-24','name':'Campus Placement Drive','date':'29 July 2023','students':50,
+     'desc':'On-campus placement drive at college campus with multiple recruiters.',
+     'imgs':[37,38,39,40]},
+    {'year':'2023-24','name':'National Seminar','date':'12-13 May 2023','students':195,
+     'desc':'National Seminar organized at college campus with participation from 195 students.',
+     'imgs':[41,42,43,44,45]},
+]
+
+PLACEMENTS = [
+    ('AMAN VERMA','HETERO LABS Pvt. Ltd. (HIMACHAL PRADESH)','Quality Control','hetero','image1.jpeg'),
+    ('SHIV VINAY','HETERO LABS Pvt. Ltd. (HIMACHAL PRADESH)','Quality Control','hetero','image2.jpeg'),
+    ('NITESH KUMAR PANDEY','HETERO LABS Pvt. Ltd. (HIMACHAL PRADESH)','Quality Control','hetero','image3.jpeg'),
+    ('NITESH KUMAR','HETERO LABS Pvt. Ltd. (HIMACHAL PRADESH)','Quality Control','hetero','image4.jpeg'),
+    ('ASHISH KUMAR VERMA','HETERO LABS Pvt. Ltd. (HIMACHAL PRADESH)','Quality Control','hetero','image5.jpeg'),
+    ('HARIOM TRIVEDI','MARTIN BROWN BIOSCIENCE','Production','martin','image6.jpeg'),
+    ('ASHUTOSH KUMAR','MARTIN BROWN BIOSCIENCE','Q.A. Department','martin','image7.jpeg'),
+    ('EJAJ AHMAD','MARTIN BROWN BIOSCIENCE','Quality Control','martin','image8.jpeg'),
+    ('ABHISHEK SHUKLA','MARTIN BROWN BIOSCIENCE','Liquid Preparation','martin','image9.jpeg'),
+    ('VIJAY KUMAR MAURYA','MARTIN BROWN BIOSCIENCE','Liquid Preparation','martin','image10.jpeg'),
+    ('AKSHAT DIXIT','STAR FILTRATION','Q.C.','star','image11.jpeg'),
+    ('DURGESH KUMAR','STAR FILTRATION','Q.C.','star','image12.jpeg'),
+    ('PRACHI VERMA','CIPS','Lecturer','cips',None),
+    ('ANJALI MISHRA','CIPS','Lecturer','cips','image13.jpeg'),
+    ('SHIVAM VERMA','CIPS','Lecturer','cips','image14.jpeg'),
+    ('VIKAS AWASTHI','CIPS','Lecturer','cips','image15.jpeg'),
+    ('VIDHI NIGAM','CIPS','Lecturer','cips','image16.jpeg'),
+    ('SNEHA VERMA','CIPS','Lab Technician','cips',None),
+    ('PRINCE MISHRA','DR. BR. AMBEDKAR PHARMACY COLLEGE','Lecturer','ambedkar','image17.jpeg'),
+    ('SHIVAM PANDEY','DR. BR. AMBEDKAR PHARMACY COLLEGE','Lecturer','ambedkar','image18.jpeg'),
+    ('PREMKANT','DR. BR. AMBEDKAR PHARMACY COLLEGE','Lecturer','ambedkar','image19.jpeg'),
+    ('ISHANI JAISAWASL','HINDUSTAN POLY FAB','Q.C. Department','hpf',None),
+    ('SHAGUN SHUKLA','CAPTAB BIOTECH','Q.A. Department','captab','image20.jpeg'),
+    ('JYOTI VERMA','GEEVA LAB PVT. LTD.','Q.A. Department','geeva','image21.jpeg'),
+    ('MR. RAJNEESH','HINDUSTAN POLY FAB','Q.A. Department','hpf','image22.jpeg'),
+    ('VIKAS KUMAR','HINDUSTAN POLY FAB','Q.A. Department','hpf','image23.jpeg'),
+    ('GULSHAN KUMAR','GMH ORGANIC','Q.A. Department','gmh','image24.jpeg'),
+    ('ANIKET VERMA','AXA PARENTERAL','Production','axa','image25.jpeg'),
+]
+
+# ===================== INDEX =====================
+index_html = header('index.html','Home') + f"""
+<section class="hero">
+  <div class="container hero-content">
+    <h2>Shaping the Future of <span>Pharmaceutical Science</span></h2>
+    <p>Chaudhary Institute of Pharmaceutical Science (CIPS) delivers quality pharmacy education, industry-driven training and proven placement outcomes — empowering students to become competent, ethical pharmacists.</p>
+    <a href="programs.html" class="btn">Explore Programs</a>
+    <a href="contact.html" class="btn outline">Get in Touch</a>
+  </div>
+</section>
+
+<section class="quick-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><h3 data-count="500" data-suffix="+">0</h3><p>Students Trained</p></div>
+      <div class="stat"><h3 data-count="28" data-suffix="+">0</h3><p>Recent Placements</p></div>
+      <div class="stat"><h3 data-count="15" data-suffix="+">0</h3><p>Industry Partners</p></div>
+      <div class="stat"><h3 data-count="10" data-suffix="+">0</h3><p>Years of Excellence</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header"><h2>Why Choose CIPS</h2><div class="underline"></div><p>A learning environment built on expertise, infrastructure and industry connections.</p></div>
+    <div class="programs">
+      <div class="program"><div class="icon">🎓</div><h3>Quality Education</h3><p>Industry-aligned curriculum delivered by experienced faculty in pharmaceutical sciences.</p></div>
+      <div class="program"><div class="icon">🔬</div><h3>Modern Laboratories</h3><p>Well-equipped labs for pharmaceutics, pharmacology, pharmaceutical chemistry and analysis.</p></div>
+      <div class="program"><div class="icon">🏭</div><h3>Industrial Exposure</h3><p>Regular industrial visits and hands-on training with leading pharma manufacturers.</p></div>
+      <div class="program"><div class="icon">💼</div><h3>Strong Placements</h3><p>Successful placements in HETERO LABS, Martin Brown Bioscience, Captab Biotech and more.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <div class="section-header"><h2>From the Principal's Desk</h2><div class="underline"></div></div>
+    <div class="two-col">
+      <img src="images/principal/dr-anupam-chaudhary.png" alt="Dr. Anupam Chaudhary" style="background:linear-gradient(135deg,#e8efec,#f7f9f8);padding:1rem">
+      <div>
+        <h3>Dr. Anupam Chaudhary</h3>
+        <p style="color:var(--accent);font-weight:600;margin-top:-.5rem">Principal / Dean — CIPS</p>
+        <p>"At CIPS, we are committed to nurturing the next generation of pharmacy professionals. Our holistic approach combines rigorous academics, practical training, and industrial exposure to ensure our graduates are ready to contribute meaningfully to healthcare and the pharmaceutical industry."</p>
+        <ul class="detail-list">
+          <li><strong>Qualification:</strong> M.Pharm, Ph.D. (Pharm. Chem.)</li>
+          <li><strong>Contact:</strong> +91 8887691082</li>
+          <li><strong>Email:</strong> anudotsharma@gmail.com</li>
+        </ul>
+        <a href="about.html" class="btn" style="margin-top:1.5rem">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header"><h2>Recent Activities</h2><div class="underline"></div><p>Glimpses of our seminars, industrial visits, cultural events and outreach.</p></div>
+    <div class="cards">
+"""
+# Pick top 3 activities
+for a in ACTIVITIES[:3]:
+    img = f"images/activities/image{a['imgs'][0]}.jpeg"
+    index_html += f"""      <div class="card">
+        <div class="card-img"><img src="{img}" alt="{a['name']}"></div>
+        <div class="card-body">
+          <div class="card-meta"><span>📅 {a['date']}</span><span>👥 {a['students']} students</span></div>
+          <h3>{a['name']}</h3>
+          <p>{a['desc'][:140]}{'...' if len(a['desc'])>140 else ''}</p>
+        </div>
+      </div>
+"""
+index_html += """    </div>
+    <div style="text-align:center;margin-top:2rem"><a href="activities.html" class="btn">View All Activities</a></div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <div class="section-header"><h2>Campus Gallery</h2><div class="underline"></div><p>Life at CIPS in pictures.</p></div>
+    <div class="gallery-grid">
+"""
+for img in GALLERY_IMGS[:12]:
+    index_html += f'      <div class="gitem"><img src="images/gallery/{img}" alt="Gallery" loading="lazy"></div>\n'
+index_html += """    </div>
+    <div style="text-align:center;margin-top:2rem"><a href="gallery.html" class="btn">View Full Gallery</a></div>
+  </div>
+</section>
+"""
+write('index.html', index_html)
+
+# ===================== ABOUT =====================
+about_html = header('about.html','About Us') + """
+<section class="page-hero">
+  <div class="container">
+    <h1>About CIPS</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; About Us</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="two-col">
+      <img src="images/gallery/image10.jpeg" alt="CIPS Campus">
+      <div>
+        <h3>Our Institution</h3>
+        <p>Chaudhary Institute of Pharmaceutical Science (CIPS) is a dedicated pharmacy education institute committed to developing highly skilled and ethical pharmacy professionals. With modern infrastructure, experienced faculty and strong industry connections, we provide an environment where students grow into confident, competent practitioners.</p>
+        <p>Our curriculum blends classroom learning with extensive laboratory work, industrial visits, seminars and outreach programs such as health camps, eye camps and community awareness drives.</p>
+        <ul class="detail-list">
+          <li><strong>Founded:</strong> Pharmaceutical Education Provider</li>
+          <li><strong>Programs:</strong> D.Pharm, B.Pharm streams</li>
+          <li><strong>Focus:</strong> Industry-ready pharmacy graduates</li>
+          <li><strong>Affiliation:</strong> Pharmaceutical regulatory bodies</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <div class="section-header"><h2>Vision & Mission</h2><div class="underline"></div></div>
+    <div class="programs">
+      <div class="program"><div class="icon">🎯</div><h3>Our Vision</h3><p>To be a leading pharmacy institute that produces competent, ethical and innovative pharmacy professionals contributing to society and the global healthcare industry.</p></div>
+      <div class="program"><div class="icon">🚀</div><h3>Our Mission</h3><p>Deliver quality education combining rigorous academics, modern laboratory practice, industry exposure and value-based learning to build career-ready graduates.</p></div>
+      <div class="program"><div class="icon">💎</div><h3>Our Values</h3><p>Integrity, Excellence, Innovation, Compassion, and Service — guiding every aspect of our work and student development.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header"><h2>Principal / Dean</h2><div class="underline"></div></div>
+    <div class="two-col">
+      <img src="images/principal/dr-anupam-chaudhary.png" alt="Dr. Anupam Chaudhary" style="background:linear-gradient(135deg,#e8efec,#f7f9f8);padding:1rem">
+      <div>
+        <h3>Dr. Anupam Chaudhary</h3>
+        <p style="color:var(--accent);font-weight:600;margin-top:-.5rem">Principal / Dean — CIPS</p>
+        <p>Dr. Anupam Chaudhary brings decades of academic and research expertise in pharmaceutical chemistry. Under his leadership, CIPS has grown into a vibrant learning community committed to student success.</p>
+        <p>"Education at CIPS is not just about textbooks — it's about preparing pharmacists who can think critically, work ethically, and serve communities with skill and care."</p>
+        <ul class="detail-list">
+          <li><strong>Name:</strong> Dr. Anupam Chaudhary</li>
+          <li><strong>Qualification:</strong> M.Pharm, Ph.D. (Pharm. Chem.)</li>
+          <li><strong>Contact No:</strong> +91 8887691082</li>
+          <li><strong>Email:</strong> <a href="mailto:anudotsharma@gmail.com">anudotsharma@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+write('about.html', about_html)
+
+# ===================== PROGRAMS =====================
+programs_html = header('programs.html','Programs') + """
+<section class="page-hero">
+  <div class="container">
+    <h1>Academic Programs</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Programs</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header"><h2>Our Programs</h2><div class="underline"></div><p>Comprehensive pharmacy programs designed for academic depth and industry readiness.</p></div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem">💊</div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 2 Years</span><span>📚 Diploma</span></div>
+          <h3>Diploma in Pharmacy (D.Pharm)</h3>
+          <p>A foundation diploma program covering pharmaceutics, pharmacology, pharmaceutical chemistry, and hospital & community pharmacy. Graduates are eligible to register as pharmacists.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem">🧪</div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ 4 Years</span><span>📚 Bachelor's</span></div>
+          <h3>Bachelor of Pharmacy (B.Pharm)</h3>
+          <p>An in-depth undergraduate program in pharmaceutical sciences with strong emphasis on research, drug development, manufacturing and quality control.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background:linear-gradient(135deg,#0a4d3c,#0e6f59);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem">🔬</div>
+        <div class="card-body">
+          <div class="card-meta"><span>⏱ Workshops</span><span>📚 Skill Programs</span></div>
+          <h3>Industrial Training</h3>
+          <p>Regular industrial visits and hands-on training programs with leading pharmaceutical companies including HETERO LABS, Martin Brown, and others.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <div class="section-header"><h2>What You'll Learn</h2><div class="underline"></div></div>
+    <div class="programs">
+      <div class="program"><div class="icon">⚗️</div><h3>Pharmaceutics</h3><p>Formulation, dosage forms, and the science of making medicines safe and effective.</p></div>
+      <div class="program"><div class="icon">🧬</div><h3>Pharmacology</h3><p>Drug action, metabolism, therapeutic applications and adverse drug reactions.</p></div>
+      <div class="program"><div class="icon">⚗️</div><h3>Pharm. Chemistry</h3><p>Synthesis, analysis and quality control of active pharmaceutical ingredients.</p></div>
+      <div class="program"><div class="icon">🏥</div><h3>Hospital & Clinical Pharmacy</h3><p>Patient care, prescription handling and pharmaceutical services in healthcare settings.</p></div>
+      <div class="program"><div class="icon">📊</div><h3>Pharm. Analysis & QC</h3><p>Instrumental analysis, validation and quality assurance methods.</p></div>
+      <div class="program"><div class="icon">🌿</div><h3>Pharmacognosy</h3><p>Natural products, herbal drugs and standardization of medicinal plants.</p></div>
+    </div>
+  </div>
+</section>
+"""
+write('programs.html', programs_html)
+
+# ===================== ACTIVITIES =====================
+act_html = header('activities.html','Activities') + """
+<section class="page-hero">
+  <div class="container">
+    <h1>Activities & Events</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Activities</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+"""
+for a in ACTIVITIES:
+    photos = ''.join(
+        f'<img src="images/activities/image{n}.jpeg" alt="{a["name"]}" loading="lazy">'
+        for n in a['imgs']
+    )
+    act_html += f"""    <div class="activity">
+      <div class="activity-head">
+        <h3>{a['name']}</h3>
+        <span class="tag">AY {a['year']}</span>
+      </div>
+      <div class="activity-body">
+        <div class="activity-meta"><span>📅 <strong>Date:</strong> {a['date']}</span><span>👥 <strong>Students:</strong> {a['students']}</span></div>
+        <p>{a['desc']}</p>
+        <div class="activity-photos">{photos}</div>
+      </div>
+    </div>
+"""
+act_html += "  </div>\n</section>\n"
+write('activities.html', act_html)
+
+# ===================== GALLERY =====================
+gal_html = header('gallery.html','Gallery') + """
+<section class="page-hero">
+  <div class="container">
+    <h1>Gallery</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Gallery</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header"><h2>Campus Moments</h2><div class="underline"></div><p>Plantation drives, seminars, cultural events, yoga day, industrial visits and more.</p></div>
+    <div class="gallery-grid">
+"""
+for img in GALLERY_IMGS:
+    gal_html += f'      <div class="gitem"><img src="images/gallery/{img}" alt="CIPS Gallery" loading="lazy"></div>\n'
+gal_html += "    </div>\n  </div>\n</section>\n"
+write('gallery.html', gal_html)
+
+# ===================== PLACEMENTS =====================
+cats = sorted({p[3] for p in PLACEMENTS})
+cat_names = {
+    'hetero':'Hetero Labs', 'martin':'Martin Brown', 'star':'Star Filtration',
+    'cips':'CIPS', 'ambedkar':'Dr. BR Ambedkar', 'hpf':'Hindustan Poly Fab',
+    'captab':'Captab Biotech', 'geeva':'Geeva Lab', 'gmh':'GMH Organic', 'axa':'AXA Parenteral'
+}
+chips = '<button class="chip active" data-filter="all">All Placements</button>' + ''.join(
+    f'<button class="chip" data-filter="{c}">{cat_names.get(c,c)}</button>' for c in cats
+)
+plc_html = header('placements.html','Placements') + f"""
+<section class="page-hero">
+  <div class="container">
+    <h1>Placements 2024-25</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Placements</div>
+  </div>
+</section>
+
+<section class="quick-stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><h3 data-count="28" data-suffix="+">0</h3><p>Students Placed</p></div>
+      <div class="stat"><h3 data-count="10" data-suffix="+">0</h3><p>Recruiting Companies</p></div>
+      <div class="stat"><h3 data-count="5" data-suffix="">0</h3><p>Departments</p></div>
+      <div class="stat"><h3 data-count="100" data-suffix="%">0</h3><p>Placement Support</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header"><h2>Our Placed Students (2024-25)</h2><div class="underline"></div><p>Filter by recruiting company to see all our successful placements.</p></div>
+    <div class="filters">{chips}</div>
+    <div class="placement-grid">
+"""
+for name, company, dept, cat, img in PLACEMENTS:
+    initials = ''.join(w[0] for w in name.split()[:2]).upper()
+    if img:
+        ph = f'<img src="images/placements/{img}" alt="{name}" loading="lazy">'
+    else:
+        ph = initials
+    plc_html += f"""      <div class="placement-card" data-cat="{cat}">
+        <div class="ph">{ph}</div>
+        <div class="info"><h4>{name}</h4><span class="dept">{dept}</span><div class="company">{company}</div></div>
+      </div>
+"""
+plc_html += "    </div>\n  </div>\n</section>\n"
+write('placements.html', plc_html)
+
+# ===================== CONTACT =====================
+con_html = header('contact.html','Contact') + """
+<section class="page-hero">
+  <div class="container">
+    <h1>Get in Touch</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> &raquo; Contact</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="item"><div class="icon">📞</div><div><h4>Phone</h4><p>+91 8887691082</p></div></div>
+        <div class="item"><div class="icon">✉</div><div><h4>Email</h4><p><a href="mailto:anudotsharma@gmail.com">anudotsharma@gmail.com</a></p></div></div>
+        <div class="item"><div class="icon">👤</div><div><h4>Principal / Dean</h4><p>Dr. Anupam Chaudhary<br>M.Pharm, Ph.D. (Pharm. Chem.)</p></div></div>
+        <div class="item"><div class="icon">📍</div><div><h4>Address</h4><p>Chaudhary Institute of Pharmaceutical Science<br>Campus Address</p></div></div>
+        <div class="item"><div class="icon">⏰</div><div><h4>Office Hours</h4><p>Mon – Sat: 9:00 AM – 5:00 PM</p></div></div>
+      </div>
+      <form onsubmit="event.preventDefault();alert('Thank you! We will get back to you soon.');this.reset();">
+        <h3>Send Us a Message</h3>
+        <div class="form-group"><label>Your Name</label><input required placeholder="Full name"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" required placeholder="you@example.com"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 ..."></div>
+        <div class="form-group"><label>Subject</label><select><option>Admission Enquiry</option><option>Placement Information</option><option>General Enquiry</option><option>Feedback</option></select></div>
+        <div class="form-group"><label>Message</label><textarea required placeholder="Your message..."></textarea></div>
+        <button type="submit" class="btn" style="width:100%">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+"""
+write('contact.html', con_html)
+
+print('Built',[n for n,_ in NAV])

@@ -1,0 +1,80 @@
+// CIPS Website - shared JS
+(function(){
+  // Mobile menu toggle
+  document.addEventListener('click', e=>{
+    if(e.target.closest('.menu-toggle')){
+      document.querySelector('nav ul')?.classList.toggle('show');
+    } else if(!e.target.closest('nav')){
+      document.querySelector('nav ul')?.classList.remove('show');
+    }
+  });
+
+  // Lightbox - any img with [data-lb] attribute or inside .gallery-grid/.activity-photos
+  const lb = document.createElement('div');
+  lb.className='lightbox';
+  lb.innerHTML='<button class="close" aria-label="Close">&times;</button><button class="nav-btn prev" aria-label="Prev">&#10094;</button><img alt=""><button class="nav-btn next" aria-label="Next">&#10095;</button>';
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('img');
+  let imgs=[],idx=0;
+  function collect(){
+    imgs = Array.from(document.querySelectorAll('.gallery-grid img,.activity-photos img,[data-lb]'));
+  }
+  function show(i){
+    if(!imgs.length)return;
+    idx=(i+imgs.length)%imgs.length;
+    lbImg.src = imgs[idx].dataset.full || imgs[idx].src;
+    lb.classList.add('open');
+  }
+  document.addEventListener('click',e=>{
+    const t = e.target;
+    if(t.matches('.gallery-grid img,.activity-photos img,[data-lb]')){
+      collect();
+      show(imgs.indexOf(t));
+    } else if(t.matches('.lightbox .close')||t===lb){
+      lb.classList.remove('open');
+    } else if(t.matches('.lightbox .next')){
+      show(idx+1);
+    } else if(t.matches('.lightbox .prev')){
+      show(idx-1);
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')lb.classList.remove('open');
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='ArrowLeft')show(idx-1);
+  });
+
+  // Filter chips (placements page)
+  document.addEventListener('click',e=>{
+    const c = e.target.closest('.chip');
+    if(!c)return;
+    const group = c.parentElement;
+    group.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    const f = c.dataset.filter;
+    document.querySelectorAll('[data-cat]').forEach(el=>{
+      el.style.display = (f==='all'||el.dataset.cat===f)?'':'none';
+    });
+  });
+
+  // Counter animation
+  const stats = document.querySelectorAll('.stat h3[data-count]');
+  if(stats.length){
+    const io = new IntersectionObserver(es=>{
+      es.forEach(en=>{
+        if(en.isIntersecting){
+          const el=en.target, target=+el.dataset.count;
+          let n=0; const step=Math.max(1,Math.ceil(target/40));
+          const tick=()=>{n+=step;if(n>=target){el.textContent=target+ (el.dataset.suffix||'');return;}el.textContent=n+(el.dataset.suffix||'');requestAnimationFrame(tick);};
+          tick(); io.unobserve(el);
+        }
+      });
+    });
+    stats.forEach(s=>io.observe(s));
+  }
+
+  // Year
+  const y = document.getElementById('year');
+  if(y) y.textContent = new Date().getFullYear();
+})();
