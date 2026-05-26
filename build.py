@@ -199,26 +199,80 @@ PLACEMENTS = [
 ]
 
 # ===================== INDEX =====================
-hero_photo = 'images/activities/image2.jpeg'
-index_html = header('index.html','Home') + f"""
-<section class="hero">
-  <span class="hero-blob b1"></span><span class="hero-blob b2"></span>
-  <div class="container hero-inner">
-    <div data-reveal>
-      <div class="eyebrow"><span class="pulse"></span> Admissions Open — 2025-26 Batch</div>
-      <h2>Build a Career in <span class="grad">Pharmaceutical Science</span></h2>
-      <p class="lead">A modern pharmacy institute with industry-aligned programs, hands-on laboratories and a placement track record across leading pharma companies. Affiliated to AKTU & BTE Uttar Pradesh.</p>
-      <div class="hero-cta">
-        <a href="programs.html" class="btn">Explore Programs →</a>
-        <a href="about.html" class="btn ghost">About the Institute</a>
+SLIDES = [
+    {
+        'img': 'images/activities/image2.jpeg',
+        'kicker': '🎓 Admissions Open — 2025-26 Batch',
+        'title_a': 'Shape Your Future in',
+        'title_b': 'Pharmaceutical Science',
+        'desc': 'Industry-aligned D.Pharm & B.Pharm programs. Modern labs, expert faculty and a placement record across leading pharma companies.',
+        'cta1': ('Apply Now', 'contact.html'),
+        'cta2': ('Explore Programs', 'programs.html'),
+    },
+    {
+        'img': 'images/placements/image1.jpeg',
+        'kicker': '💼 Placements 2024-25',
+        'title_a': '28+ Students Placed in',
+        'title_b': 'Top Pharma Companies',
+        'desc': 'Hetero Labs, Martin Brown, GMH Organic, AXA Parenteral, Captab Biotec and more — our placement cell turns careers into reality.',
+        'cta1': ('View Placements', 'placements.html'),
+        'cta2': ('Recruiters', 'placements.html#companies'),
+    },
+    {
+        'img': 'images/activities/image10.jpeg',
+        'kicker': '🔬 Modern Laboratories',
+        'title_a': 'Hands-On Training,',
+        'title_b': 'Real-World Skills',
+        'desc': 'Well-equipped pharmaceutics, pharmacology, chemistry and instrumental analysis labs — designed to build job-ready pharmacists.',
+        'cta1': ('Our Programs', 'programs.html'),
+        'cta2': ('Campus Gallery', 'gallery.html'),
+    },
+    {
+        'img': 'images/activities/image20.jpeg',
+        'kicker': '🏥 Beyond the Classroom',
+        'title_a': 'Health Camps, Seminars &',
+        'title_b': 'Industrial Visits',
+        'desc': 'A vibrant campus life with national seminars, free health & eye camps, industrial tours and student festivals throughout the year.',
+        'cta1': ('Campus Activities', 'activities.html'),
+        'cta2': ('About CIPS', 'about.html'),
+    },
+]
+
+def slide_html(s, i):
+    cta1l, cta1h = s['cta1']
+    cta2l, cta2h = s['cta2']
+    return f'''<div class="slide{ ' active' if i==0 else '' }" data-slide="{i}">
+      <div class="slide-bg" style="background-image:url('{s['img']}')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-content">
+        <div class="slide-kicker"><span class="pulse"></span>{s['kicker']}</div>
+        <h2 class="slide-title">{s['title_a']}<br><span class="grad">{s['title_b']}</span></h2>
+        <p class="slide-desc">{s['desc']}</p>
+        <div class="slide-cta">
+          <a href="{cta1h}" class="btn">{cta1l} →</a>
+          <a href="{cta2h}" class="btn ghost">{cta2l}</a>
+        </div>
       </div>
-    </div>
-    <div class="hero-card" data-reveal>
-      <div class="photo"><img src="{hero_photo}" alt="CIPS Campus Life"></div>
-      <div class="float-stat fs-1"><div class="ic">★</div><div><strong>28+</strong><br><span style="color:#5a6b64;font-weight:500">Placed 2024-25</span></div></div>
-      <div class="float-stat fs-2"><div class="ic">🎓</div><div><strong>500+</strong><br><span style="color:#5a6b64;font-weight:500">Alumni Network</span></div></div>
-    </div>
+    </div>'''
+
+slides_markup = '\n'.join(slide_html(s,i) for i,s in enumerate(SLIDES))
+dots_markup = ''.join(f'<button class="dot{ " active" if i==0 else "" }" data-go="{i}" aria-label="Slide {i+1}"></button>' for i in range(len(SLIDES)))
+
+index_html = header('index.html','Home') + f"""
+<section class="hero-slider" id="heroSlider">
+  <div class="slides">
+    {slides_markup}
   </div>
+  <button class="slider-nav prev" aria-label="Previous">‹</button>
+  <button class="slider-nav next" aria-label="Next">›</button>
+  <div class="slider-dots">{dots_markup}</div>
+  <div class="slider-progress"><span></span></div>
+  <div class="hero-floats">
+    <div class="float-stat fs-1"><div class="ic">★</div><div><strong>28+</strong><br><span>Placed 2024-25</span></div></div>
+    <div class="float-stat fs-2"><div class="ic">🎓</div><div><strong>500+</strong><br><span>Alumni Network</span></div></div>
+    <div class="float-stat fs-3"><div class="ic">🏢</div><div><strong>15+</strong><br><span>Industry Partners</span></div></div>
+  </div>
+  <a href="#why-cips" class="scroll-cue" aria-label="Scroll down"><span></span></a>
 </section>
 
 <section class="logo-strip">
@@ -232,7 +286,7 @@ index_html = header('index.html','Home') + f"""
   </div>
 </section>
 
-<section>
+<section id="why-cips">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="kicker">✨ Why CIPS</span>

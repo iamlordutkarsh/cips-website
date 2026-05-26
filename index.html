@@ -50,24 +50,71 @@
   </div>
 </header>
 
-<section class="hero">
-  <span class="hero-blob b1"></span><span class="hero-blob b2"></span>
-  <div class="container hero-inner">
-    <div data-reveal>
-      <div class="eyebrow"><span class="pulse"></span> Admissions Open — 2025-26 Batch</div>
-      <h2>Build a Career in <span class="grad">Pharmaceutical Science</span></h2>
-      <p class="lead">A modern pharmacy institute with industry-aligned programs, hands-on laboratories and a placement track record across leading pharma companies. Affiliated to AKTU & BTE Uttar Pradesh.</p>
-      <div class="hero-cta">
-        <a href="programs.html" class="btn">Explore Programs →</a>
-        <a href="about.html" class="btn ghost">About the Institute</a>
+<section class="hero-slider" id="heroSlider">
+  <div class="slides">
+    <div class="slide active" data-slide="0">
+      <div class="slide-bg" style="background-image:url('images/activities/image2.jpeg')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-content">
+        <div class="slide-kicker"><span class="pulse"></span>🎓 Admissions Open — 2025-26 Batch</div>
+        <h2 class="slide-title">Shape Your Future in<br><span class="grad">Pharmaceutical Science</span></h2>
+        <p class="slide-desc">Industry-aligned D.Pharm & B.Pharm programs. Modern labs, expert faculty and a placement record across leading pharma companies.</p>
+        <div class="slide-cta">
+          <a href="contact.html" class="btn">Apply Now →</a>
+          <a href="programs.html" class="btn ghost">Explore Programs</a>
+        </div>
       </div>
     </div>
-    <div class="hero-card" data-reveal>
-      <div class="photo"><img src="images/activities/image2.jpeg" alt="CIPS Campus Life"></div>
-      <div class="float-stat fs-1"><div class="ic">★</div><div><strong>28+</strong><br><span style="color:#5a6b64;font-weight:500">Placed 2024-25</span></div></div>
-      <div class="float-stat fs-2"><div class="ic">🎓</div><div><strong>500+</strong><br><span style="color:#5a6b64;font-weight:500">Alumni Network</span></div></div>
+<div class="slide" data-slide="1">
+      <div class="slide-bg" style="background-image:url('images/placements/image1.jpeg')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-content">
+        <div class="slide-kicker"><span class="pulse"></span>💼 Placements 2024-25</div>
+        <h2 class="slide-title">28+ Students Placed in<br><span class="grad">Top Pharma Companies</span></h2>
+        <p class="slide-desc">Hetero Labs, Martin Brown, GMH Organic, AXA Parenteral, Captab Biotec and more — our placement cell turns careers into reality.</p>
+        <div class="slide-cta">
+          <a href="placements.html" class="btn">View Placements →</a>
+          <a href="placements.html#companies" class="btn ghost">Recruiters</a>
+        </div>
+      </div>
+    </div>
+<div class="slide" data-slide="2">
+      <div class="slide-bg" style="background-image:url('images/activities/image10.jpeg')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-content">
+        <div class="slide-kicker"><span class="pulse"></span>🔬 Modern Laboratories</div>
+        <h2 class="slide-title">Hands-On Training,<br><span class="grad">Real-World Skills</span></h2>
+        <p class="slide-desc">Well-equipped pharmaceutics, pharmacology, chemistry and instrumental analysis labs — designed to build job-ready pharmacists.</p>
+        <div class="slide-cta">
+          <a href="programs.html" class="btn">Our Programs →</a>
+          <a href="gallery.html" class="btn ghost">Campus Gallery</a>
+        </div>
+      </div>
+    </div>
+<div class="slide" data-slide="3">
+      <div class="slide-bg" style="background-image:url('images/activities/image20.jpeg')"></div>
+      <div class="slide-overlay"></div>
+      <div class="container slide-content">
+        <div class="slide-kicker"><span class="pulse"></span>🏥 Beyond the Classroom</div>
+        <h2 class="slide-title">Health Camps, Seminars &<br><span class="grad">Industrial Visits</span></h2>
+        <p class="slide-desc">A vibrant campus life with national seminars, free health & eye camps, industrial tours and student festivals throughout the year.</p>
+        <div class="slide-cta">
+          <a href="activities.html" class="btn">Campus Activities →</a>
+          <a href="about.html" class="btn ghost">About CIPS</a>
+        </div>
+      </div>
     </div>
   </div>
+  <button class="slider-nav prev" aria-label="Previous">‹</button>
+  <button class="slider-nav next" aria-label="Next">›</button>
+  <div class="slider-dots"><button class="dot active" data-go="0" aria-label="Slide 1"></button><button class="dot" data-go="1" aria-label="Slide 2"></button><button class="dot" data-go="2" aria-label="Slide 3"></button><button class="dot" data-go="3" aria-label="Slide 4"></button></div>
+  <div class="slider-progress"><span></span></div>
+  <div class="hero-floats">
+    <div class="float-stat fs-1"><div class="ic">★</div><div><strong>28+</strong><br><span>Placed 2024-25</span></div></div>
+    <div class="float-stat fs-2"><div class="ic">🎓</div><div><strong>500+</strong><br><span>Alumni Network</span></div></div>
+    <div class="float-stat fs-3"><div class="ic">🏢</div><div><strong>15+</strong><br><span>Industry Partners</span></div></div>
+  </div>
+  <a href="#why-cips" class="scroll-cue" aria-label="Scroll down"><span></span></a>
 </section>
 
 <section class="logo-strip">
@@ -81,7 +128,7 @@
   </div>
 </section>
 
-<section>
+<section id="why-cips">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="kicker">✨ Why CIPS</span>
