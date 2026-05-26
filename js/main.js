@@ -59,7 +59,7 @@
   });
 
   // Counter animation
-  const stats = document.querySelectorAll('.stat h3[data-count]');
+  const stats = document.querySelectorAll('h3[data-count]');
   if(stats.length){
     const io = new IntersectionObserver(es=>{
       es.forEach(en=>{

@@ -19,7 +19,6 @@ def header(active, title):
         f'<li><a href="{href}"{" class=\"active\"" if href==active else ""}>{label}</a></li>'
         for href, label in NAV
     )
-    nav_items_cta = nav_items + '<li><a href="contact.html" class="cta">Apply Now</a></li>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -31,44 +30,54 @@ def header(active, title):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23052920'/%3E%3Ctext x='50' y='68' font-size='56' font-weight='900' text-anchor='middle' fill='%23f5b800' font-family='Arial'%3EC%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<div class="announce">
-  <div class="announce-track">
-    <span>🎓 Admissions Open 2025-26 — D.Pharm & B.Pharm</span><span class="dot">●</span>
-    <span>📞 +91 7080863309 • 9450445967 • 9415422392</span><span class="dot">●</span>
-    <span>🏛️ Affiliated to AKTU & BTE Uttar Pradesh</span><span class="dot">●</span>
-    <span>💼 28+ Students Placed in 2024-25</span><span class="dot">●</span>
-    <span>✉ jitendraayu@gmail.com</span><span class="dot">●</span>
-    <span>🎓 Admissions Open 2025-26 — D.Pharm & B.Pharm</span><span class="dot">●</span>
-    <span>📞 +91 7080863309 • 9450445967 • 9415422392</span><span class="dot">●</span>
-    <span>🏛️ Affiliated to AKTU & BTE Uttar Pradesh</span><span class="dot">●</span>
-    <span>💼 28+ Students Placed in 2024-25</span><span class="dot">●</span>
-    <span>✉ jitendraayu@gmail.com</span><span class="dot">●</span>
-  </div>
-</div>
-<div class="topbar">
-  <div class="container">
-    <div class="pills">
-      <span>📞 <a href="tel:+917080863309">+91 7080863309</a></span>
-      <span>✉ <a href="mailto:jitendraayu@gmail.com">jitendraayu@gmail.com</a></span>
+<div class="topstrip">
+  <div class="container topstrip-inner">
+    <div class="phones">
+      <span class="ico">☎</span>
+      <a href="tel:+917080863309">+91 7080863309</a><span class="sep">|</span>
+      <a href="tel:+919450445967">+91 9450445967</a><span class="sep">|</span>
+      <a href="tel:+919415422392">+91 9415422392</a>
     </div>
-    <div class="pills">
-      <span>🏛️ Affiliated to AKTU Lucknow & BTE U.P.</span>
+    <div class="quick-actions">
+      <a href="about.html#alumni">Alumni</a>
+      <a href="about.html#affiliations">Affiliations</a>
+      <a href="contact.html" class="hot">Admissions Open</a>
+      <a href="contact.html">Pay Fee Online</a>
+      <a href="contact.html">Pre-Registration</a>
     </div>
   </div>
 </div>
-<header>
-  <div class="container nav-wrap">
+<div class="brandbar">
+  <div class="container brandbar-inner">
     <a href="index.html" class="brand">
-      <div class="brand-logo">C</div>
+      <div class="brand-crest">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="37" fill="#0a4d3c" stroke="#f5b800" stroke-width="3"/>
+          <text x="40" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="#f5b800" font-family="Arial">CIPS</text>
+          <text x="40" y="55" text-anchor="middle" font-size="6" fill="#fff" font-family="Arial" letter-spacing="1">EST.2012</text>
+        </svg>
+      </div>
       <div class="brand-text">
-        <h1>Chaudhary Institute of Pharmaceutical Science</h1>
-        <p>Excellence in Pharmacy Education</p>
+        <h1>CHAUDHARY INSTITUTE</h1>
+        <p>OF PHARMACEUTICAL SCIENCE, BAREILLY</p>
+        <span class="tag">Affiliated to AKTU Lucknow &amp; BTE U.P.</span>
       </div>
     </a>
+    <div class="brand-mark">
+      <svg viewBox="0 0 140 80" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="55" font-size="56" font-weight="900" fill="#0a4d3c" font-family="Arial" letter-spacing="-2">CIPS</text>
+        <text x="0" y="74" font-size="11" font-weight="700" fill="#5a6b64" font-family="Arial" letter-spacing="3">PHARMACY</text>
+      </svg>
+    </div>
+  </div>
+</div>
+<header class="mainnav">
+  <div class="container nav-wrap">
     <nav>
       <button class="menu-toggle" aria-label="Menu">☰</button>
-      <ul>{nav_items_cta}</ul>
+      <ul>{nav_items}</ul>
     </nav>
+    <a href="contact.html" class="nav-apply">Apply Now →</a>
   </div>
 </header>
 """
@@ -118,6 +127,12 @@ FOOTER = """
     <div class="footer-bottom">© <span id="year"></span> Chaudhary Institute of Pharmaceutical Science. All rights reserved.</div>
   </div>
 </footer>
+<div class="side-widget">
+  <a href="contact.html" class="sw-contact" aria-label="Contact Us">→ Contact Us</a>
+  <a href="tel:+917080863309" class="sw-phone" aria-label="Call">☎</a>
+  <a href="https://wa.me/917080863309" class="sw-wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <a href="#top" class="sw-top" aria-label="Back to top">↑</a>
+</div>
 <script src="js/main.js"></script>
 </body>
 </html>
@@ -275,41 +290,105 @@ index_html = header('index.html','Home') + f"""
   <a href="#why-cips" class="scroll-cue" aria-label="Scroll down"><span></span></a>
 </section>
 
-<section class="logo-strip">
+<section id="why-cips" class="achievements">
   <div class="container">
-    <div class="row">
-      <div class="item"><div class="badge">AKTU</div>Dr. A.P.J. Abdul Kalam Technical University</div>
-      <div class="item"><div class="badge alt">BTE</div>Board of Technical Education, U.P.</div>
-      <div class="item"><div class="badge">PCI</div>Industry-Aligned Curriculum</div>
-      <div class="item"><div class="badge alt">ISO</div>Quality Standards</div>
+    <div class="section-head" data-reveal>
+      <span class="kicker">🏆 Our Achievements</span>
+      <h2>CIPS by the <span class="grad">Numbers</span></h2>
+      <p>A decade of pharmacy education excellence — graduates, placements and partnerships that speak for themselves.</p>
+    </div>
+    <div class="ach-grid" data-reveal>
+      <div class="ach"><h3 data-count="500" data-suffix="+">0</h3><p>Students Trained</p></div>
+      <div class="ach"><h3 data-count="28" data-suffix="+">0</h3><p>Placed in 2024-25</p></div>
+      <div class="ach"><h3 data-count="15" data-suffix="+">0</h3><p>Industry Partners</p></div>
+      <div class="ach"><h3 data-count="10" data-suffix="+">0</h3><p>Years of Excellence</p></div>
+      <div class="ach"><h3 data-count="45" data-suffix="+">0</h3><p>Faculty &amp; Staff</p></div>
+      <div class="ach"><h3 data-count="12" data-suffix="+">0</h3><p>Modern Labs</p></div>
+      <div class="ach"><h3>D &amp; B</h3><p>Pharm Programs</p></div>
+      <div class="ach"><h3>AKTU</h3><p>&amp; BTE Affiliated</p></div>
+      <div class="ach highlight"><h3>Rs.5K–Rs.50K</h3><p>Merit Scholarships</p></div>
     </div>
   </div>
 </section>
 
-<section id="why-cips">
+<section class="pillars">
+  <div class="container">
+    <div class="section-head light" data-reveal>
+      <h2>Pillars of <span class="yellow">Excellence</span></h2>
+      <div class="divider"><span></span></div>
+      <p>The values and capabilities that define a CIPS pharmacist.</p>
+    </div>
+    <div class="pillar-grid" data-reveal>
+      <div class="pl"><div class="ic">🎓</div><span>Academic Excellence</span></div>
+      <div class="pl"><div class="ic">🔬</div><span>Research &amp; Innovation</span></div>
+      <div class="pl"><div class="ic">🏛️</div><span>State-of-the-Art Labs</span></div>
+      <div class="pl"><div class="ic">🏢</div><span>Modern Infrastructure</span></div>
+      <div class="pl"><div class="ic">💊</div><span>Pharma Industry Tie-Ups</span></div>
+      <div class="pl"><div class="ic">🤝</div><span>Holistic Development</span></div>
+      <div class="pl"><div class="ic">🏥</div><span>Community Health Camps</span></div>
+      <div class="pl"><div class="ic">🌐</div><span>Digital Campus</span></div>
+      <div class="pl"><div class="ic">💼</div><span>Career Counselling</span></div>
+      <div class="pl"><div class="ic">🎤</div><span>Seminars &amp; Workshops</span></div>
+      <div class="pl"><div class="ic">📚</div><span>Industrial Training</span></div>
+      <div class="pl"><div class="ic">👥</div><span>Strong Alumni Network</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="why-cips-bento">
   <div class="container">
     <div class="section-head" data-reveal>
       <span class="kicker">✨ Why CIPS</span>
       <h2>A smarter path to a <span class="grad">pharmacy career</span></h2>
-      <p>Six pillars that define our learning experience and graduate outcomes.</p>
+      <p>Five strengths that define our learning experience and graduate outcomes.</p>
     </div>
     <div class="bento" data-reveal>
       <div class="b b1 dark"><div class="icon">🎓</div><h3>Industry-Aligned Curriculum</h3><p>Programs co-designed with pharma industry requirements covering pharmaceutics, pharmacology, chemistry, analysis and clinical practice.</p><span class="arrow">↗</span></div>
       <div class="b b2"><div class="icon">🔬</div><h3>Modern Laboratories</h3><p>Well-equipped labs for hands-on training in dispensing, formulation, instrumental analysis and microbiology.</p><span class="arrow">↗</span></div>
       <div class="b b3"><div class="icon">🏭</div><h3>Industrial Visits</h3><p>Regular factory tours — Ikon Pharmacham, Hetero Labs and more.</p><span class="arrow">↗</span></div>
       <div class="b b4"><div class="icon">💼</div><h3>Placement Cell</h3><p>Active placement drives with 28+ students placed in 2024-25.</p><span class="arrow">↗</span></div>
-      <div class="b b5"><div class="icon">🏥</div><h3>Outreach Camps</h3><p>Health, eye & awareness camps for community service.</p><span class="arrow">↗</span></div>
+      <div class="b b5"><div class="icon">🏥</div><h3>Outreach Camps</h3><p>Health, eye &amp; awareness camps for community service.</p><span class="arrow">↗</span></div>
     </div>
   </div>
 </section>
 
-<section class="ribbon">
+<section class="place-banner">
+  <div class="pb-bg"></div>
+  <div class="container pb-inner" data-reveal>
+    <div class="pb-head">
+      <span class="kicker light">💼 Placement Highlights 2024-25</span>
+      <h2>Where Our <span class="yellow">Pharmacists Work</span></h2>
+    </div>
+    <div class="pb-stats">
+      <div class="pbs"><strong>28<sup>+</sup></strong><span>Students Placed</span></div>
+      <div class="pbs"><strong>15<sup>+</sup></strong><span>Recruiting Companies</span></div>
+      <div class="pbs"><strong>₹4.2L</strong><span>Avg. Salary</span></div>
+      <div class="pbs"><strong>100%</strong><span>Placement Assistance</span></div>
+    </div>
+    <a href="placements.html" class="btn">View All Placements →</a>
+  </div>
+</section>
+
+<section class="recruiters">
   <div class="container">
-    <div class="stats-grid">
-      <div class="stat"><h3 data-count="500" data-suffix="+">0</h3><p>Students Trained</p></div>
-      <div class="stat"><h3 data-count="28" data-suffix="+">0</h3><p>Placements 2024-25</p></div>
-      <div class="stat"><h3 data-count="15" data-suffix="+">0</h3><p>Industry Partners</p></div>
-      <div class="stat"><h3 data-count="10" data-suffix="+">0</h3><p>Years of Excellence</p></div>
+    <div class="section-head" data-reveal>
+      <span class="kicker">🤝 Our Recruiters</span>
+      <h2>Trusted by <span class="grad">Leading Pharma Companies</span></h2>
+      <div class="divider dark"><span></span></div>
+    </div>
+    <div class="rec-grid" data-reveal>
+      <div class="rec">Hetero Labs</div>
+      <div class="rec">Martin &amp; Brown</div>
+      <div class="rec">GMH Organic</div>
+      <div class="rec">AXA Parenteral</div>
+      <div class="rec">Captab Biotec</div>
+      <div class="rec">Geeva Pharma</div>
+      <div class="rec">Star Filtration</div>
+      <div class="rec">Hindustan Poly Fab</div>
+      <div class="rec">Ikon Pharmacham</div>
+      <div class="rec">Glenmark</div>
+      <div class="rec">Sun Pharma</div>
+      <div class="rec">Cipla</div>
     </div>
   </div>
 </section>
