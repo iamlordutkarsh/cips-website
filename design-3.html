@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CIPS · Design 3 — Dark Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b0a; --bg2:#0e1614; --surface:#101a17; --line:rgba(255,255,255,.08);
+  --txt:#e8efe9; --mute:#8a9994; --neon:#a3ff9f; --cyan:#69e0ff; --violet:#b388ff;
+}
+html,body{background:var(--bg);color:var(--txt);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.s{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+
+/* AMBIENT MESH */
+.mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(110px);opacity:.5;mix-blend-mode:screen;animation:float 22s ease-in-out infinite alternate}
+.blob.a{background:#1f6b4d;top:-200px;left:-150px}
+.blob.b{background:#3a5b9c;top:30%;right:-200px;animation-delay:-7s}
+.blob.c{background:#7d3c8b;bottom:-200px;left:25%;animation-delay:-14s}
+@keyframes float{to{transform:translate(80px,-80px) scale(1.2)}}
+.grid-overlay{position:fixed;inset:0;z-index:1;background:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px) 0 0/60px 60px;pointer-events:none}
+main,header,footer{position:relative;z-index:2}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 48px;position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(7,11,10,.6);border-bottom:1px solid var(--line)}
+.nav .logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px;letter-spacing:.02em}
+.nav .logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--neon),var(--cyan));display:grid;place-items:center;color:#000;font-weight:700;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px}
+.nav .links{display:flex;gap:6px;background:rgba(255,255,255,.04);padding:5px;border-radius:999px;border:1px solid var(--line)}
+.nav .links a{padding:9px 16px;border-radius:999px;font-size:13.5px;color:var(--mute);transition:.3s}
+.nav .links a:hover,.nav .links a.on{color:#000;background:var(--neon)}
+.nav .cta{padding:11px 22px;border-radius:999px;background:#fff;color:#000;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:8px;transition:.3s}
+.nav .cta:hover{background:var(--neon)}
+
+/* HERO */
+.hero{padding:100px 48px 120px;max-width:1500px;margin:0 auto;position:relative}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--mute);background:rgba(255,255,255,.03);margin-bottom:36px}
+.badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.5}}
+h1.hero-h{font-size:clamp(56px,7.5vw,118px);line-height:.95;letter-spacing:-.04em;font-weight:400;margin-bottom:40px;max-width:980px}
+h1.hero-h .word{display:inline-block;overflow:hidden;vertical-align:bottom}
+h1.hero-h .word span{display:inline-block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1.hero-h .word:nth-child(2) span{animation-delay:.12s}
+h1.hero-h .word:nth-child(3) span{animation-delay:.22s}
+h1.hero-h .word:nth-child(4) span{animation-delay:.32s}
+h1.hero-h .word:nth-child(5) span{animation-delay:.42s}
+h1.hero-h .word:nth-child(6) span{animation-delay:.52s}
+h1.hero-h .grad{background:linear-gradient(90deg,var(--neon),var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes up{to{transform:translateY(0)}}
+.hero-row{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:end;margin-top:50px}
+.hero-row p{font-size:18px;line-height:1.65;color:#bccfc9;max-width:560px;opacity:0;animation:fade 1s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-actions{display:flex;flex-direction:column;gap:14px;opacity:0;animation:fade 1s 1s forwards}
+.btn-pri{padding:18px 28px;background:var(--neon);color:#000;border-radius:14px;font-weight:600;font-size:15px;display:inline-flex;justify-content:space-between;align-items:center;gap:14px;transition:.3s}
+.btn-pri:hover{background:#fff;transform:translateY(-2px)}
+.btn-sec{padding:18px 28px;background:rgba(255,255,255,.05);color:#fff;border-radius:14px;font-size:15px;border:1px solid var(--line);display:inline-flex;justify-content:space-between;align-items:center;gap:14px;transition:.3s}
+.btn-sec:hover{background:rgba(255,255,255,.1)}
+
+/* MARQUEE PILL */
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:60px;opacity:0;animation:fade 1s 1.2s forwards}
+.tag{padding:8px 16px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}
+.tag .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:8px;vertical-align:middle}
+
+/* HERO VISUAL CARDS (FLOATING) */
+.float-stack{position:absolute;right:48px;top:160px;width:280px;display:flex;flex-direction:column;gap:14px;opacity:0;animation:fade 1.2s 1.4s forwards}
+.fc{padding:18px;background:rgba(16,26,23,.7);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;display:flex;gap:14px;align-items:center;animation:bob 6s ease-in-out infinite}
+.fc:nth-child(2){animation-delay:-2s;margin-left:30px}
+.fc:nth-child(3){animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.fc .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.fc:nth-child(1) .ic{background:rgba(163,255,159,.15);color:var(--neon)}
+.fc:nth-child(2) .ic{background:rgba(105,224,255,.15);color:var(--cyan)}
+.fc:nth-child(3) .ic{background:rgba(179,136,255,.15);color:var(--violet)}
+.fc .t{font-size:13px;color:var(--mute);margin-bottom:2px}
+.fc .v{font-size:18px;font-weight:600;color:#fff}
+.fc .v .s{color:var(--neon)}
+
+/* SECTION */
+.sec{padding:140px 48px;max-width:1500px;margin:0 auto}
+.s-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:60px;gap:40px;flex-wrap:wrap}
+.s-head .kk{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--neon);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.s-head .kk::before{content:"◆";color:var(--neon)}
+.s-head h2{font-size:clamp(40px,5.5vw,72px);line-height:1;letter-spacing:-.03em;font-weight:400;max-width:850px}
+.s-head h2 .s{color:var(--neon)}
+.s-head .ll{font-size:14px;color:var(--mute);max-width:340px;line-height:1.6}
+
+/* PROGRAMS BENTO */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;overflow:hidden;position:relative;transition:.4s}
+.tile:hover{border-color:rgba(163,255,159,.4);transform:translateY(-4px)}
+.tile h3{font-size:22px;font-weight:500;margin-bottom:8px}
+.tile p{font-size:14px;color:var(--mute);line-height:1.55}
+.tile .num{font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;color:var(--neon);margin-bottom:auto}
+.tile.big{grid-column:span 2;grid-row:span 2;background:linear-gradient(135deg,#1a2e25,#0f1814);display:flex;flex-direction:column;justify-content:space-between}
+.tile.big h3{font-size:36px;line-height:1.1;font-weight:400;letter-spacing:-.02em}
+.tile.big h3 .s{color:var(--neon)}
+.tile.tall{grid-row:span 2;background-image:url(images/gallery/image15.jpeg);background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end}
+.tile.tall::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,11,10,.95));z-index:1}
+.tile.tall>*{position:relative;z-index:2}
+.tile.wide{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.tile.wide .stat-n{font-family:'Instrument Serif',serif;font-style:italic;font-size:88px;line-height:1;color:var(--neon);letter-spacing:-.03em}
+.tile.dark{background:#000;border-color:#222}
+
+/* TIMELINE / JOURNEY */
+.journey{padding:140px 48px;max-width:1500px;margin:0 auto}
+.j-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.j-item{padding:40px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.j-item:last-child{border-right:none}
+.j-item .y{font-family:'Instrument Serif',serif;font-style:italic;font-size:48px;color:var(--neon);line-height:1;margin-bottom:20px}
+.j-item h4{font-size:18px;font-weight:500;margin-bottom:8px}
+.j-item p{font-size:14px;color:var(--mute);line-height:1.55}
+
+/* STATS BANNER */
+.banner{padding:120px 48px;max-width:1500px;margin:0 auto;text-align:center}
+.banner h2{font-size:clamp(60px,10vw,160px);line-height:.9;letter-spacing:-.05em;font-weight:400;margin-bottom:30px}
+.banner h2 .s{color:var(--neon)}
+.banner .ll{font-size:18px;color:var(--mute);max-width:600px;margin:0 auto}
+
+/* RECRUITERS STRIP */
+.rec-strip{padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.02)}
+.rec-strip .track{display:flex;gap:80px;animation:slide 30s linear infinite;font-family:'Instrument Serif',serif;font-style:italic;font-size:42px;color:#5a6b66;white-space:nowrap}
+.rec-strip .track span{display:flex;align-items:center;gap:80px}
+.rec-strip .track span::after{content:"→";color:var(--neon);font-style:normal;font-family:'Space Grotesk'}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* FOOTER */
+footer{padding:100px 48px 40px;border-top:1px solid var(--line);margin-top:80px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;max-width:1500px;margin:0 auto 60px}
+.f-grid h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:20px}
+.f-grid a{display:block;font-size:15px;color:#cdd9d5;margin-bottom:10px;transition:.3s}
+.f-grid a:hover{color:var(--neon)}
+.f-big{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(60px,10vw,160px);line-height:.9;letter-spacing:-.04em;text-align:center;background:linear-gradient(180deg,#1c2925,transparent);-webkit-background-clip:text;background-clip:text;color:transparent;border-top:1px solid var(--line);padding-top:60px;margin-top:40px;-webkit-text-stroke:1px rgba(232,239,233,.3)}
+.f-bot{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding-top:30px;border-top:1px solid var(--line);margin-top:40px;max-width:1500px;margin-left:auto;margin-right:auto}
+
+@media(max-width:1280px){.float-stack{display:none}}
+@media(max-width:900px){
+  .nav{padding:18px 20px}.nav .links{display:none}
+  .hero{padding:60px 20px}
+  .hero-row{grid-template-columns:1fr;gap:30px}
+  .bento{grid-template-columns:1fr 1fr}
+  .tile.big,.tile.wide{grid-column:span 2}.tile.tall{grid-row:span 1;min-height:280px}
+  .j-grid{grid-template-columns:1fr 1fr}.j-item:nth-child(2){border-right:none}
+  .sec,.journey,.banner{padding:80px 20px}
+  .f-grid{grid-template-columns:1fr 1fr;gap:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="mesh"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="grid-overlay"></div>
+
+<header class="nav">
+  <div class="logo"><div class="mark">C</div> CIPS <span style="color:var(--mute);font-weight:400">/ pharmacy</span></div>
+  <div class="links">
+    <a class="on" href="#">Home</a>
+    <a href="#">Programs</a>
+    <a href="#">Campus</a>
+    <a href="#">Placements</a>
+    <a href="#">About</a>
+  </div>
+  <a class="cta" href="#">Apply 2026 →</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="badge"><span class="pulse"></span> Admissions open · B.Pharm & D.Pharm · Class of 2030</div>
+    <h1 class="hero-h">
+      <span class="word"><span>The</span></span>
+      <span class="word"><span>future</span></span>
+      <span class="word"><span>of</span></span>
+      <span class="word"><span class="grad s">pharmacy,</span></span><br/>
+      <span class="word"><span>built</span></span>
+      <span class="word"><span>in&nbsp;Ayodhya.</span></span>
+    </h1>
+    <div class="hero-row">
+      <p>CIPS is a research-driven pharmacy institute reimagining how India trains its next generation of pharmacists — with modern labs, working faculty, and a relentless focus on outcomes.</p>
+      <div class="hero-actions">
+        <a class="btn-pri" href="#">Start your application <span>→</span></a>
+        <a class="btn-sec" href="#">Book a campus tour <span>↗</span></a>
+      </div>
+    </div>
+    <div class="tags">
+      <div class="tag"><span class="dot" style="background:var(--neon)"></span>AKTU affiliated</div>
+      <div class="tag"><span class="dot" style="background:var(--cyan)"></span>BTE approved</div>
+      <div class="tag"><span class="dot" style="background:var(--violet)"></span>NAAC accredited</div>
+      <div class="tag"><span class="dot" style="background:#f5b800"></span>16 years · 1000+ alumni</div>
+      <div class="tag"><span class="dot" style="background:var(--neon)"></span>8 working labs</div>
+    </div>
+
+    <div class="float-stack">
+      <div class="fc"><div class="ic">▲</div><div><div class="t">Placement rate 2025</div><div class="v">94% <span class="s">↑ 12%</span></div></div></div>
+      <div class="fc"><div class="ic">●</div><div><div class="t">Recruiters on campus</div><div class="v">45+ <span style="color:var(--cyan);font-size:13px">companies</span></div></div></div>
+      <div class="fc"><div class="ic">◆</div><div><div class="t">Avg. package</div><div class="v">₹ 4.2 LPA</div></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="s-head">
+      <div>
+        <div class="kk">Programs</div>
+        <h2>Built around the <span class="s">practice</span> of pharmacy — not just the theory.</h2>
+      </div>
+      <div class="ll">Four years (B.Pharm) or two (D.Pharm). Either way, you graduate ready for the work.</div>
+    </div>
+    <div class="bento">
+      <div class="tile big">
+        <div>
+          <div class="num">01 — Flagship</div>
+          <h3>Bachelor of <span class="s">Pharmacy</span></h3>
+          <p style="margin-top:14px;max-width:380px">A 4-year AKTU-affiliated programme covering pharmaceutics, pharmacology, chemistry, analysis and clinical practice.</p>
+        </div>
+        <a style="color:var(--neon);font-size:14px;display:inline-flex;align-items:center;gap:8px" href="#">View curriculum <span>→</span></a>
+      </div>
+      <div class="tile tall">
+        <h3 style="color:#fff">Campus life</h3>
+        <p>Hostels, library, sports — 16 acres on the edge of Ayodhya.</p>
+      </div>
+      <div class="tile">
+        <div class="num">02 — Diploma</div>
+        <h3>D.Pharm</h3>
+        <p>2-year BTE programme. Direct path to practice.</p>
+      </div>
+      <div class="tile wide">
+        <div>
+          <div class="num">03 — Outcomes</div>
+          <h3>Placement rate</h3>
+          <p>2025 graduating cohort</p>
+        </div>
+        <div class="stat-n">94%</div>
+      </div>
+      <div class="tile dark">
+        <div class="num">04 — Labs</div>
+        <h3>8 working labs</h3>
+        <p>Industry-grade, every day.</p>
+      </div>
+      <div class="tile">
+        <div class="num">05 — Faculty</div>
+        <h3>Practitioners</h3>
+        <p>Faculty who still practice in hospitals and industry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey">
+    <div class="s-head">
+      <div>
+        <div class="kk">The journey</div>
+        <h2>From application to <span class="s">first prescription.</span></h2>
+      </div>
+    </div>
+    <div class="j-grid">
+      <div class="j-item"><div class="y">01</div><h4>Apply</h4><p>Online application through AKTU / UPSEE counselling for B.Pharm, or directly for D.Pharm.</p></div>
+      <div class="j-item"><div class="y">02</div><h4>Learn</h4><p>Four years of classroom, lab, and industry visits — with small cohorts and working mentors.</p></div>
+      <div class="j-item"><div class="y">03</div><h4>Practice</h4><p>Mandatory internships in hospitals, retail pharmacies, and manufacturing units.</p></div>
+      <div class="j-item"><div class="y">04</div><h4>Place</h4><p>Campus placements with 45+ recruiters — Cipla, Sun Pharma, Mankind, Lupin, Apollo.</p></div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <h2>Sixteen years.<br/><span class="s">One thousand</span> pharmacists.</h2>
+    <p class="ll">Behind every figure is a graduate placing the right pill in the right hand at the right moment.</p>
+  </section>
+
+  <div class="rec-strip"><div class="track">
+    <span>Cipla · Sun Pharma · Mankind · Lupin · Dr. Reddy's · Apollo Hospitals · Medplus · Torrent · Zydus · Alkem</span>
+    <span>Cipla · Sun Pharma · Mankind · Lupin · Dr. Reddy's · Apollo Hospitals · Medplus · Torrent · Zydus · Alkem</span>
+  </div></div>
+</main>
+
+<footer>
+  <div class="f-grid">
+    <div>
+      <div class="logo" style="display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:18px">
+        <div class="mark" style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--neon),var(--cyan));display:grid;place-items:center;color:#000;font-weight:700;font-family:'Instrument Serif',serif;font-style:italic;font-size:22px">C</div>
+        CIPS
+      </div>
+      <p style="font-size:14px;color:var(--mute);max-width:340px;line-height:1.6">Chaudhary Institute of Pharmaceutical Science. A pharmacy school built for the next decade, not the last one.</p>
+    </div>
+    <div><h4>Institute</h4><a href="#">About</a><a href="#">Programs</a><a href="#">Faculty</a><a href="#">Campus</a></div>
+    <div><h4>Admissions</h4><a href="#">B.Pharm</a><a href="#">D.Pharm</a><a href="#">Fees & Scholarships</a><a href="#">FAQ</a></div>
+    <div><h4>Contact</h4><a href="tel:+917080863309">+91 7080863309</a><a href="mailto:jitendraayu@gmail.com">jitendraayu@gmail.com</a><a href="#">Ayodhya, U.P.</a></div>
+  </div>
+  <div class="f-big">Chaudhary · Institute · Pharmacy</div>
+  <div class="f-bot"><span>© 2026 CIPS. All rights reserved.</span><span>Design 3 — Dark Premium Preview</span></div>
+</footer>
+
+</body></html>
