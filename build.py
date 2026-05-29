@@ -11,6 +11,7 @@ NAV = [
     ('activities.html', 'Activities'),
     ('gallery.html', 'Gallery'),
     ('placements.html', 'Placements'),
+    ('committees.html', 'Committees'),
     ('contact.html', 'Contact'),
 ]
 
@@ -760,5 +761,108 @@ con_html = header('contact.html','Contact') + """
 </section>
 """
 write('contact.html', con_html)
+
+# ===================== COMMITTEES =====================
+COMMITTEES = [
+    {
+        'slug':'anti-ragging',
+        'name':'Anti-Ragging Cell',
+        'icon':'⚖️',
+        'mandate':'In compliance with UGC Regulations (2009) and the Supreme Court directives, the Anti-Ragging Cell at CIPS works to prevent, monitor and act against any form of ragging on campus or in hostels. The Cell receives complaints, investigates incidents and recommends action. Ragging in any form is a punishable offence and will not be tolerated at CIPS.',
+        'members':[
+            ('Mrs. Anupam Chaudhary','Chairman','9451793528'),
+            ('Mrs. Akansha Chaudhary','Member','8887822012'),
+            ('Mrs. Poonam','Member','9554006797'),
+            ('Mrs. Shailly','Member','9140406999'),
+            ('Miss Apoorva Chaudhary','Member','9519171717'),
+        ],
+    },
+    {
+        'slug':'sc-st',
+        'name':'SC / ST Establishment Committee',
+        'icon':'🤝',
+        'mandate':'Constituted to safeguard the interests of students and staff belonging to Scheduled Caste and Scheduled Tribe communities. The Committee monitors implementation of reservation policies, addresses grievances, and ensures a discrimination-free environment in admissions, examinations, hostel allotment and campus life.',
+        'members':[
+            ('Mr. Indresh Chaudhary','Chairman','9519171717'),
+            ('Mr. Akancha Chaudhary','Member','8887822012'),
+            ('Mrs. Poonam','Member','9554006797'),
+            ('Mrs. Shailly','Member','9140406999'),
+            ('Miss Apoorva Chaudhary','Member','9519171717'),
+        ],
+    },
+    {
+        'slug':'gender',
+        'name':'Gender Sensitization Cell',
+        'icon':'🌸',
+        'mandate':'The Cell works to create a safe and respectful campus for students and staff of all genders. It conducts awareness sessions, handles complaints of harassment confidentially, and recommends preventive and corrective measures in line with the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013.',
+        'members':[
+            ('Mrs. Anupam Chaudhary','Chairman','9451793528'),
+            ('Mrs. Akansha Chaudhary','Member','8887822012'),
+            ('Mrs. Poonam','Member','9554006797'),
+            ('Mrs. Shailly','Member','9140406999'),
+            ('Miss Apoorva Chaudhary','Member','9519171717'),
+        ],
+    },
+]
+
+com_html = header('committees.html','Committees') + """
+<section class="page-hero">
+  <div class="container">
+    <h1>Statutory <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">Committees</span></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> → Committees</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="kicker">📜 Governance & Compliance</span>
+      <h2>Committees & <span class="grad">Cells</span></h2>
+      <p>CIPS maintains the statutory committees mandated by UGC, AICTE and the Government of India to ensure a safe, fair and respectful learning environment for every student and staff member.</p>
+    </div>
+
+    <div class="committee-nav">
+"""
+for c in COMMITTEES:
+    com_html += f'      <a href="#{c["slug"]}" class="cnav"><span class="ic">{c["icon"]}</span> {c["name"]}</a>\n'
+com_html += "    </div>\n"
+
+for c in COMMITTEES:
+    rows = ''.join(
+        f'<tr><td>{i+1}.</td><td><strong>{m[0]}</strong></td><td>{m[1]}</td><td><a href="tel:+91{m[2]}">+91 {m[2]}</a></td></tr>'
+        for i,m in enumerate(c['members'])
+    )
+    com_html += f"""
+    <article class="committee" id="{c['slug']}" data-reveal>
+      <header class="committee-head">
+        <span class="ic">{c['icon']}</span>
+        <div><h3>{c['name']}</h3><p>Chaudhary Institute of Pharmaceutical Science</p></div>
+      </header>
+      <div class="committee-body">
+        <h4>Mandate</h4>
+        <p>{c['mandate']}</p>
+        <h4>Members</h4>
+        <div class="table-wrap">
+          <table class="committee-table">
+            <thead><tr><th>S.No.</th><th>Name</th><th>Position</th><th>Contact</th></tr></thead>
+            <tbody>{rows}</tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+"""
+
+com_html += """
+    <div class="committee-help" data-reveal>
+      <div>
+        <h3>Need to file a complaint or raise a concern?</h3>
+        <p>Reach out to the Chairman of the relevant committee, or contact the Principal's office. All complaints are treated with strict confidentiality.</p>
+      </div>
+      <a class="btn" href="contact.html">Contact Office →</a>
+    </div>
+  </div>
+</section>
+"""
+write('committees.html', com_html)
 
 print('Built',[n for n,_ in NAV])

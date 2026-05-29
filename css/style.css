@@ -399,3 +399,31 @@ footer::before{content:"";position:absolute;top:-150px;left:50%;transform:transl
 
 @media (max-width:1024px){.ach-grid,.pillar-grid,.rec-grid{grid-template-columns:repeat(2,1fr)}.pb-stats{grid-template-columns:repeat(2,1fr);gap:1.5rem}.pbs:nth-child(2)::after{display:none}}
 @media (max-width:600px){.ach-grid,.pillar-grid,.rec-grid,.pb-stats{grid-template-columns:1fr}.pbs::after{display:none}}
+
+/* ============ COMMITTEES ============ */
+.committee-nav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:3rem}
+.committee-nav .cnav{display:inline-flex;align-items:center;gap:.55rem;padding:.7rem 1.2rem;background:#fff;border:1.5px solid var(--line);color:var(--primary-dark);font-weight:700;font-size:.88rem;border-radius:4px;transition:.25s}
+.committee-nav .cnav:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:translateY(-2px)}
+.committee-nav .cnav .ic{font-size:1.1rem}
+.committee{background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:2rem;overflow:hidden;box-shadow:var(--shadow-sm);scroll-margin-top:120px}
+.committee-head{display:flex;align-items:center;gap:1.1rem;padding:1.4rem 1.8rem;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-bottom:3px solid var(--accent)}
+.committee-head .ic{width:54px;height:54px;border-radius:6px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;border:1px solid rgba(255,255,255,.15)}
+.committee-head h3{font-size:1.35rem;color:#fff;margin:0 0 .15rem;font-weight:800}
+.committee-head p{font-size:.82rem;opacity:.85;margin:0}
+.committee-body{padding:1.8rem}
+.committee-body h4{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin:0 0 .65rem}
+.committee-body h4:not(:first-child){margin-top:1.6rem}
+.committee-body p{color:var(--ink);line-height:1.7;font-size:.96rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.committee-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.committee-table thead{background:var(--bg-soft)}
+.committee-table th{text-align:left;padding:.85rem 1rem;font-weight:800;color:var(--primary-dark);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--line)}
+.committee-table td{padding:.85rem 1rem;border-bottom:1px solid var(--line);color:var(--ink)}
+.committee-table tr:last-child td{border-bottom:none}
+.committee-table td:first-child{width:50px;color:var(--muted);font-weight:600}
+.committee-table tr:hover td{background:var(--bg-soft)}
+.committee-table a{color:var(--primary);font-weight:600}
+.committee-help{display:flex;align-items:center;justify-content:space-between;gap:2rem;background:linear-gradient(135deg,var(--navy),var(--navy-dark));color:#fff;padding:2.2rem 2.5rem;border-radius:6px;margin-top:3rem;border-left:5px solid var(--accent)}
+.committee-help h3{font-size:1.4rem;color:#fff;margin-bottom:.4rem}
+.committee-help p{color:rgba(255,255,255,.85);font-size:.95rem;margin:0;max-width:580px}
+@media (max-width:700px){.committee-help{flex-direction:column;text-align:center;align-items:stretch}.committee-help .btn{align-self:center}}
