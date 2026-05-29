@@ -11,6 +11,7 @@ NAV = [
     ('activities.html', 'Activities'),
     ('gallery.html', 'Gallery'),
     ('placements.html', 'Placements'),
+    ('faculty.html', 'Faculty'),
     ('committees.html', 'Committees'),
     ('contact.html', 'Contact'),
 ]
@@ -859,3 +860,85 @@ com_html += """
 write('committees.html', com_html)
 
 print('Built',[n for n,_ in NAV])
+
+
+FACULTY = [
+    ('Dr. Jitendra Kumar Chaudhary', 'Ph.D.', '16.5', 'jitendra-kumar-chaudhary.png', 'Chairman'),
+    ('Dr. Anupam Sharma', 'Ph.D.', '16.5', 'anupam-sharma.jpg', 'Principal / Dean'),
+    ('Mrs. Sakshi Trivedi', 'M. Pharm.', '04', 'sakshi-trivedi.jpg', 'Assistant Professor'),
+    ('Mr. Dharmvir Verma', 'M. Pharm.', '04', 'dharmvir-verma.jpg', 'Assistant Professor'),
+    ('Mr. Ashutosh Verma', 'M. Pharm.', '04', 'ashutosh-verma.jpg', 'Assistant Professor'),
+    ('Mr. Ayush Birla', 'M. Pharm.', '04', 'ayush-birla.jpg', 'Assistant Professor'),
+    ('Mrs. Ruchi Singh', 'M. Pharm.', '08', 'ruchi-singh.jpg', 'Assistant Professor'),
+    ('Mr. Anurag Shukla', 'M. Pharm.', '03', 'anurag-shukla.jpg', 'Assistant Professor'),
+    ('Mr. Gaurav Pathak', 'M. Pharm.', '04', 'gaurav-pathak.jpg', 'Assistant Professor'),
+    ('Mrs. Aditi Ray', 'M. Pharm.', '04', 'aditi-ray.jpg', 'Assistant Professor'),
+    ('Mrs. Reetu Malik', 'M. Pharm.', '07', 'reetu-malik.jpg', 'Assistant Professor'),
+    ('Mrs. Neeti Mishra', 'M. Pharm.', '10', 'neeti-mishra.jpg', 'Assistant Professor'),
+    ('Mrs. Soumya Verma', 'M. Pharm.', '05', 'soumya-verma.jpg', 'Assistant Professor'),
+    ('Mr. Shubham Verma', 'B. Pharm.', '03', 'shubham-verma.png', 'Lecturer'),
+    ('Mr. Shubham Dixit', 'B. Pharm.', '03', 'shubham-dixit.jpg', 'Lecturer'),
+    ('Mr. Rahul Kumar', 'B. Pharm.', '05', 'rahul-kumar.jpg', 'Lecturer'),
+    ('Mr. Shivam Verma', 'B. Pharm.', '01', 'shivam-verma.jpg', 'Lecturer'),
+    ('Mr. Vikas Awasthi', 'B. Pharm.', '01', 'vikas-awasthi.jpg', 'Lecturer'),
+    ('Mr. Vikas Saxena', 'B. Pharm.', '01', 'vikas-saxena.jpg', 'Lecturer'),
+    ('Mrs. Nitoo Yadav', 'B. Pharm.', '04', 'nitoo-yadav.jpg', 'Lecturer'),
+    ('Miss. Purnima Nim', 'B. Pharm.', '02', 'purnima-nim.jpg', 'Lecturer'),
+    ('Miss. Prachi Verma', 'B. Pharm.', '01', 'prachi-verma.jpg', 'Lecturer'),
+    ('Miss. Vidhi Nigam', 'B. Pharm.', '01', 'vidhi-nigam.jpg', 'Lecturer'),
+    ('Mrs. Reshma Parveen', 'B. Pharm.', '04', 'reshma-parveen.jpg', 'Lecturer'),
+]
+
+def _fac_group(label, items):
+    cards = ''
+    for name, qual, exp, photo, role in items:
+        cards += f'''      <article class="fac-card" data-reveal>
+        <div class="fac-photo"><img src="images/faculty/{photo}" alt="{name}" loading="lazy"></div>
+        <div class="fac-info">
+          <h3>{name}</h3>
+          <p class="fac-role">{role}</p>
+          <div class="fac-meta"><span>🎓 {qual}</span><span>📅 {exp} yrs exp.</span></div>
+        </div>
+      </article>
+'''
+    return f'''  <div class="fac-group" data-reveal>
+    <div class="fac-group-head"><h2>{label}</h2><span class="fac-count">{len(items)} {'member' if len(items)==1 else 'members'}</span></div>
+    <div class="fac-grid">
+{cards}    </div>
+  </div>
+'''
+
+leadership = [f for f in FACULTY if f[4] in ('Chairman','Principal / Dean')]
+asst_prof = [f for f in FACULTY if f[4]=='Assistant Professor']
+lecturers = [f for f in FACULTY if f[4]=='Lecturer']
+
+fac_html = header('faculty.html','Faculty') + f'''
+<section class="page-hero">
+  <div class="container">
+    <h1>Our <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">Faculty</span></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> → Faculty</div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="kicker">👩‍🏫 Meet the Team</span>
+      <h2>Faculty <span class="grad">Directory</span></h2>
+      <p>A dedicated team of {len(FACULTY)} qualified educators and researchers committed to excellence in pharmaceutical education.</p>
+    </div>
+    <div class="fac-stats" data-reveal>
+      <div><strong>{len(FACULTY)}</strong><span>Total Faculty</span></div>
+      <div><strong>{len([f for f in FACULTY if f[1]=="Ph.D."])}</strong><span>Ph.D. Holders</span></div>
+      <div><strong>{len([f for f in FACULTY if f[1]=="M. Pharm."])}</strong><span>M. Pharm.</span></div>
+      <div><strong>{sum(float(f[2]) for f in FACULTY):.0f}+</strong><span>Combined Years</span></div>
+    </div>
+
+{_fac_group('Leadership', leadership)}
+{_fac_group('Assistant Professors', asst_prof)}
+{_fac_group('Lecturers', lecturers)}
+  </div>
+</section>
+'''
+
+write('faculty.html', fac_html)

@@ -427,3 +427,29 @@ footer::before{content:"";position:absolute;top:-150px;left:50%;transform:transl
 .committee-help h3{font-size:1.4rem;color:#fff;margin-bottom:.4rem}
 .committee-help p{color:rgba(255,255,255,.85);font-size:.95rem;margin:0;max-width:580px}
 @media (max-width:700px){.committee-help{flex-direction:column;text-align:center;align-items:stretch}.committee-help .btn{align-self:center}}
+
+/* Faculty page */
+.fac-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0 0 3rem;padding:1.5rem;background:linear-gradient(135deg,var(--navy),var(--navy-dark));border-radius:var(--radius-lg);color:#fff}
+.fac-stats>div{text-align:center;padding:.5rem;border-right:1px solid rgba(255,255,255,.12)}
+.fac-stats>div:last-child{border-right:none}
+.fac-stats strong{display:block;font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent);line-height:1}
+.fac-stats span{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:.35rem}
+@media (max-width:720px){.fac-stats{grid-template-columns:repeat(2,1fr)}.fac-stats>div:nth-child(2){border-right:none}}
+
+.fac-group{margin-bottom:3rem}
+.fac-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:2px solid var(--line)}
+.fac-group-head h2{font-size:1.6rem;color:var(--primary-dark);margin:0;font-weight:800}
+.fac-count{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg-soft);padding:.4rem .8rem;border-radius:var(--radius-sm)}
+
+.fac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.fac-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.fac-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(160,24,24,.12);border-color:var(--primary)}
+.fac-photo{aspect-ratio:1/1;overflow:hidden;background:var(--bg-soft);position:relative}
+.fac-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(0,0,0,.25));pointer-events:none}
+.fac-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:.5s}
+.fac-card:hover .fac-photo img{transform:scale(1.06)}
+.fac-info{padding:1rem 1.1rem 1.2rem}
+.fac-info h3{font-size:1.05rem;font-weight:800;color:var(--primary-dark);margin:0 0 .25rem;line-height:1.2}
+.fac-role{font-size:.82rem;color:var(--primary);font-weight:700;margin:0 0 .7rem;letter-spacing:.02em}
+.fac-meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.78rem;color:var(--muted)}
+.fac-meta span{display:inline-flex;align-items:center;gap:.25rem}
