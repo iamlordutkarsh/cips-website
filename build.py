@@ -3,6 +3,8 @@
 import os, json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+import time
+ASSET_V = str(int(time.time()))
 
 NAV = [
     ('index.html', 'Home'),
@@ -91,13 +93,14 @@ def header(active, title, description=None):
 <meta name="twitter:title" content="{page_title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{OG_IMAGE}">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v={ASSET_V}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 {jsonld}
+<script>(function(){{try{{var t=localStorage.getItem('cips-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}}})();</script>
 </head>
 <body>
 <div class="topstrip">
@@ -113,7 +116,10 @@ def header(active, title, description=None):
       <a href="about.html#affiliations">Affiliations</a>
       <a href="contact.html" class="hot">Admissions Open</a>
       <a href="contact.html">Pre-Registration</a>
+      <button type="button" class="ts-btn lang-toggle notranslate" id="langToggle" translate="no" aria-label="Switch language" title="Switch language"><span class="lt-en">EN</span> / <span class="lt-hi">हि</span></button>
+      <button type="button" class="ts-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="sun">☀️</span><span class="moon">🌙</span></button>
     </div>
+    <div id="google_translate_element" style="display:none"></div>
   </div>
 </div>
 <div class="brandbar">
@@ -196,14 +202,16 @@ FOOTER = """
   <a href="https://wa.me/917080863309" class="sw-wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
   <a href="#top" class="sw-top" aria-label="Back to top">↑</a>
 </div>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=__V__"></script>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 </body>
 </html>
 """
 
 def write(name, body):
     with open(os.path.join(ROOT, name), 'w') as f:
-        f.write(body + FOOTER)
+        f.write((body + FOOTER).replace('__V__', ASSET_V))
 
 # -------------- Image inventories ----------------
 GALLERY_IMGS = sorted(os.listdir(os.path.join(ROOT, 'images/gallery')))
