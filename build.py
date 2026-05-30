@@ -499,7 +499,7 @@ about_html = header('about.html','About Us') + """
   </div>
 </section>
 
-<section style="background:#fff">
+<section id="affiliations" style="background:#fff;scroll-margin-top:120px">
   <div class="container">
     <div class="section-head" data-reveal><h2>Affiliated Universities</h2><p>Our programs are affiliated with reputed regulatory bodies and universities.</p></div>
     <div class="cards">
