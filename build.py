@@ -44,7 +44,6 @@ def header(active, title):
       <a href="about.html#alumni">Alumni</a>
       <a href="about.html#affiliations">Affiliations</a>
       <a href="contact.html" class="hot">Admissions Open</a>
-      <a href="contact.html">Pay Fee Online</a>
       <a href="contact.html">Pre-Registration</a>
     </div>
   </div>
