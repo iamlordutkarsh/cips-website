@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /images/faculty/
+Disallow: /images/placements/
+
+Sitemap: https://juliet-wind.exe.xyz/sitemap.xml

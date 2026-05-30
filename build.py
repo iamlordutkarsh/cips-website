@@ -16,20 +16,85 @@ NAV = [
     ('contact.html', 'Contact'),
 ]
 
-def header(active, title):
+SITE_URL = 'https://juliet-wind.exe.xyz'  # TODO: replace with your custom domain when ready
+SITE_NAME = 'Chaudhary Institute of Pharmaceutical Science'
+OG_IMAGE = SITE_URL + '/images/logo/cips-logo.png'
+
+DESCRIPTIONS = {
+    'index.html': 'Chaudhary Institute of Pharmaceutical Science (CIPS), Lakhimpur Kheri — D.Pharm & B.Pharm college affiliated to AKTU Lucknow and BTE U.P., with strong placements, modern labs and experienced faculty.',
+    'about.html': 'About CIPS — vision, mission, affiliations (AKTU Lucknow, BTE U.P.), leadership and campus overview of Chaudhary Institute of Pharmaceutical Science, Lakhimpur Kheri.',
+    'programs.html': 'Pharmacy programs at CIPS — Bachelor of Pharmacy (B.Pharm, AKTU) and Diploma in Pharmacy (D.Pharm, BTE U.P.) with curriculum, eligibility and career outcomes.',
+    'activities.html': 'Student activities at CIPS — national seminars, health & eye camps, industrial visits, cultural events and outreach programs in Lakhimpur Kheri.',
+    'gallery.html': 'Photo gallery of Chaudhary Institute of Pharmaceutical Science campus, laboratories, classrooms, events and student life.',
+    'placements.html': 'CIPS placements — 2024-25 placed students across Hetero Labs, Martin Brown, Star Filtration, Captab, Geeva, GMH, AXA and other leading pharma recruiters.',
+    'faculty.html': 'Meet the CIPS faculty — 24 qualified educators including Ph.D., M.Pharm and B.Pharm specialists across Pharmaceutics, Pharmacology, Pharmaceutical Chemistry and Pharmacognosy.',
+    'committees.html': 'Statutory committees at CIPS — Anti-Ragging Cell, SC/ST Establishment Committee and Gender Sensitization Cell with mandates and member contact details.',
+    'contact.html': 'Contact CIPS, Vill. & Post Sherpur, Dhaurahra, Lakhimpur Kheri, U.P. — phone, email, campus location map and admission enquiry form.',
+}
+
+def header(active, title, description=None):
     nav_items = ''.join(
         f'<li><a href="{href}"{" class=\"active\"" if href==active else ""}>{label}</a></li>'
         for href, label in NAV
     )
+    desc = description or DESCRIPTIONS.get(active, 'Chaudhary Institute of Pharmaceutical Science (CIPS) — Pharmacy education, training and placements in Lakhimpur Kheri, U.P.')
+    page_title = f'{title} | {SITE_NAME}' if active != 'index.html' else f'{SITE_NAME} | D.Pharm & B.Pharm College, Lakhimpur Kheri'
+    canonical = f'{SITE_URL}/{active}'
+    jsonld = ''
+    if active == 'index.html':
+        ld = {
+            '@context': 'https://schema.org',
+            '@type': 'CollegeOrUniversity',
+            'name': SITE_NAME,
+            'alternateName': 'CIPS',
+            'url': SITE_URL + '/',
+            'logo': OG_IMAGE,
+            'image': OG_IMAGE,
+            'description': DESCRIPTIONS['index.html'],
+            'telephone': ['+91-7080863309','+91-9450445967','+91-9415422392'],
+            'email': 'jitendraayu@gmail.com',
+            'address': {
+                '@type': 'PostalAddress',
+                'streetAddress': 'Vill. & Post – Sherpur, Dhaurahra',
+                'addressLocality': 'Lakhimpur Kheri',
+                'addressRegion': 'Uttar Pradesh',
+                'addressCountry': 'IN'
+            },
+            'sameAs': [],
+            'department': [
+                {'@type':'EducationalOrganization','name':'Bachelor of Pharmacy (B.Pharm)','description':'4-year degree affiliated to Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow.'},
+                {'@type':'EducationalOrganization','name':'Diploma in Pharmacy (D.Pharm)','description':'2-year diploma affiliated to Board of Technical Education, U.P.'}
+            ]
+        }
+        jsonld = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | Chaudhary Institute of Pharmaceutical Science</title>
-<meta name="description" content="Chaudhary Institute of Pharmaceutical Science (CIPS) — Pharmacy education, training & placements.">
+<title>{page_title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<meta name="robots" content="index,follow">
+<meta name="author" content="{SITE_NAME}">
+<meta name="keywords" content="CIPS, Chaudhary Institute of Pharmaceutical Science, pharmacy college Lakhimpur Kheri, D.Pharm, B.Pharm, AKTU pharmacy college, BTE U.P., pharmacy admission 2025">
+<meta name="theme-color" content="#a01818">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:title" content="{page_title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:alt" content="CIPS logo">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{page_title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" type="image/png" href="images/logo/cips-logo.png">
+<link rel="apple-touch-icon" href="images/logo/cips-logo.png">
+{jsonld}
 </head>
 <body>
 <div class="topstrip">
@@ -955,3 +1020,30 @@ fac_html = header('faculty.html','Faculty') + f'''
 '''
 
 write('faculty.html', fac_html)
+
+
+# ===================== SEO: sitemap.xml + robots.txt =====================
+import datetime
+today = datetime.date.today().isoformat()
+urlset = ['<?xml version="1.0" encoding="UTF-8"?>',
+         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for href, _ in NAV:
+    priority = '1.0' if href == 'index.html' else '0.8'
+    changefreq = 'weekly' if href == 'index.html' else 'monthly'
+    urlset.append(f'  <url><loc>{SITE_URL}/{href}</loc><lastmod>{today}</lastmod>'
+                  f'<changefreq>{changefreq}</changefreq><priority>{priority}</priority></url>')
+urlset.append('</urlset>')
+with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+    f.write('\n'.join(urlset))
+
+robots = f"""User-agent: *
+Allow: /
+Disallow: /images/faculty/
+Disallow: /images/placements/
+
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
+    f.write(robots)
+
+print('Wrote sitemap.xml and robots.txt')
